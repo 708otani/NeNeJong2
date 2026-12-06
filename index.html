@@ -152,8 +152,8 @@ function startGame(){
   if(!Number.isInteger(m)||m<2||m>10){alert('手牌枚数は2〜10で指定してください。');return;}
   S.n=n;S.m=m;const deck=deckFor(n);if(deck.length<m*4+1){alert(`N=${n}では牌の種類が${deck.length}種類しかないため、4人×${m}枚の配牌ができません。Nを大きくするか、手牌枚数を減らしてください。`);return;}
   S.round=1;S.dealer=Math.floor(Math.random()*4);S.pot=0;S.log=[];S.gameOver=false;
-  S.players=NAMES.map(name=>({name,score:0,hand:[],river:[],riichi:false,tenpai:false}));
-  log(`ゲーム開始：N=${n}、手牌${S.m}枚、全8局。初期親は${NAMES[S.dealer]}。`);startRound();
+  S.players=NAMES.map(name=>({name,score:300,hand:[],river:[],riichi:false,tenpai:false}));
+  log(`ゲーム開始：N=${n}、手牌${S.m}枚、全8局。全員300点で開始。初期親は${NAMES[S.dealer]}。`);startRound();
 }
 function startRound(){
   const d=shuffle(deckFor(S.n));S.wall=d.slice();S.players.forEach(p=>{p.hand=[];p.river=[];p.riichi=false;p.tenpai=false;});
