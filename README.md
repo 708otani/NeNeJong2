@@ -16,7 +16,7 @@ Open `index.html` in a modern browser. No build step, server, or dependencies ar
 
 ## v0.5.0 rules implemented
 
-- 4 players: human + 3 CPU opponents.
+- 4 players: human + 3 CPU opponents. Every player starts with 300 points.
 - 8 fixed rounds; dealer rotates after every round, including a draw.
 - Tile set: unique products `a*b` for `1 <= a,b <= N`, one tile per distinct product.
 - A normal win occurs when all M+1 tiles belong to at least one common multiplication row.
