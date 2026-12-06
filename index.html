@@ -238,7 +238,13 @@ function settleWin(winner,discarder,kind,info){
   const msg=`${NAMES[winner]}が${method}！ ${pattern}。和了小計 ${info.points}点${riichiBonus?' + リーチ20点':''}`;
   log(msg+' '+payments.map(x=>`${NAMES[x.payer]}→${NAMES[winner]} ${x.amount}点`).join(' / ')+(potAward?` / 供託回収 ${potAward}点`:''));
   render();
-  const handTiles=winningHand.map((v,i)=>`<div class="tile${kind==='ron'&&i===winningHand.length-1?' winning-tile':''}"><span class="tile-label">${v}</span></div>`).join('');
+  const handTiles=winningHand.map((v,i)=>{
+    const rows=bandRows(v),start=27,end=73,w=(end-start)/Math.max(1,rows.length),stops=[];
+    rows.forEach((k,j)=>{const a=(start+j*w).toFixed(2),b=(start+(j+1)*w).toFixed(2);stops.push(`${COLORS[(k-1)%COLORS.length]} ${a}% ${b}%`);});
+    const bandStyle=rows.length?` style="background-image:linear-gradient(135deg,transparent ${start}%,${stops.join(', ')},transparent ${end}%)"`:'';
+    const title=`${v}：${rows.map(k=>k+'の段').join('・')}（帯${rows.length}本）`;
+    return `<div class="tile${kind==='ron'&&i===winningHand.length-1?' winning-tile':''}"${bandStyle} title="${title}"><span class="tile-label">${v}</span></div>`;
+  }).join('');
   const payRows=payments.map(x=>`<tr><td>${NAMES[x.payer]}</td><td>${kind==='ron'?'放銃':(x.payer===S.dealer?'親':'子')}負担</td><td class="num">×${x.mult.toFixed(2)}</td><td class="num">${x.amount}点</td></tr>`).join('');
   const breakdown=`<div class="winning-hand-wrap"><div class="winning-hand-title">和了手牌（${kind==='ron'?'ロン牌を含む':'自摸牌を含む'}）</div><div class="winning-hand">${handTiles}</div></div>
   <div class="score-section">点数計算</div><table class="score-breakdown"><thead><tr><th>項目</th><th>計算内容</th><th class="num">点数</th></tr></thead><tbody>
