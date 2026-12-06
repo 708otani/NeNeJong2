@@ -23,8 +23,8 @@ h1{font-size:clamp(22px,4vw,32px);margin:0;letter-spacing:.04em}.version{font-si
 #table:before{content:"";position:absolute;inset:11px;border:1px solid #ffffff20;border-radius:16px;pointer-events:none}
 .seat{position:absolute;display:flex;flex-direction:column;align-items:center;gap:4px;z-index:2;min-width:95px}
 .seat.top{top:8px;left:50%;transform:translateX(-50%);gap:2px}.seat.bottom{bottom:7px;left:50%;transform:translateX(-50%);width:min(660px,calc(100% - 170px))}
-.seat.left{left:7px;top:50%;transform:translateY(-50%);width:112px}.seat.right{right:7px;top:50%;transform:translateY(-50%);width:112px}
-.player-name{font-size:13px;font-weight:850;letter-spacing:.03em}.player-meta{font-size:11px;color:#d5e2da;text-align:center}
+.seat.left{left:10px;top:51%;transform:translateY(-50%);width:124px;display:grid;grid-template-columns:minmax(0,1fr) 34px;grid-template-rows:auto auto auto 1fr;align-items:center;justify-items:center;column-gap:4px;row-gap:2px}.seat.right{right:10px;top:51%;transform:translateY(-50%);width:124px;display:grid;grid-template-columns:34px minmax(0,1fr);grid-template-rows:auto auto auto 1fr;align-items:center;justify-items:center;column-gap:4px;row-gap:2px}
+.seat.left .player-name,.seat.left .player-meta,.seat.left .player-flags,.seat.right .player-name,.seat.right .player-meta,.seat.right .player-flags{grid-column:1/-1;white-space:nowrap}.seat.left .seat-hand{grid-column:1;grid-row:4;order:initial}.seat.left .river{grid-column:2;grid-row:4;order:initial}.seat.right .river{grid-column:1;grid-row:4;order:initial}.seat.right .seat-hand{grid-column:2;grid-row:4;order:initial}.player-name{font-size:13px;font-weight:850;letter-spacing:.03em}.player-meta{font-size:11px;color:#d5e2da;text-align:center}
 .active .player-name{color:#ffe08a}.active .player-name:after{content:" ●";color:#ffe08a}
 .player-flags{font-size:10px;color:#ffe39a;min-height:13px}
 .seat-hand{display:flex;gap:3px;justify-content:center;min-height:25px;flex-wrap:wrap}
@@ -34,28 +34,31 @@ h1{font-size:clamp(22px,4vw,32px);margin:0;letter-spacing:.04em}.version{font-si
 .tile.selected{outline:3px solid #ffe08a;transform:translateY(-7px)}
 .tile.drawn{margin-left:9px}
 .river{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;max-width:min(440px,55vw);min-height:30px;align-content:center}
-.seat.left .river,.seat.right .river{width:100%;max-width:88px;min-height:110px;align-content:center;gap:2px}
-.seat.left .river{flex-direction:column;align-items:center}.seat.right .river{flex-direction:column-reverse;align-items:center}
+.seat.left .seat-hand,.seat.right .seat-hand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:0;flex-wrap:nowrap}.seat.left .seat-hand .tile,.seat.right .seat-hand .tile{width:22px;height:28px;margin:-5px 0;font-size:10px;transform:rotate(90deg);-webkit-user-drag:none}
+.seat.left .river,.seat.right .river{width:34px;max-width:34px;min-height:0;gap:0;align-content:flex-start;justify-content:flex-start;flex-wrap:nowrap}.seat.left .river{flex-direction:column;align-items:center}.seat.right .river{flex-direction:column-reverse;align-items:center}.seat.left .river .tile,.seat.right .river .tile{width:26px;height:34px;margin:-4px 0;flex:0 0 34px}.seat.left .river .tile{transform:rotate(90deg)}.seat.right .river .tile{transform:rotate(-90deg)}
 .seat.top .river{flex-direction:row-reverse;flex-wrap:wrap-reverse;max-width:420px}.seat.top .river .tile{transform:rotate(180deg)}
 .seat.left .river .tile{transform:rotate(90deg);margin:-4px 0}.seat.right .river .tile{transform:rotate(-90deg);margin:-4px 0}
 .seat.bottom .river{max-width:100%;min-height:28px}
 .center{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);width:min(420px,48%);min-height:105px;border:1px solid #ffffff35;border-radius:14px;background:#0a2c24b8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:10px;z-index:1}
 .center-round{font-size:20px;font-weight:900;color:#ffe39a}.center-info{font-size:12px;line-height:1.5;color:#e0e9e3}.wall-count{font-size:11px;color:#c4d8cc}
 .seat.bottom .player-meta{font-size:12px}.seat.bottom .seat-hand{display:none}
-.hand{display:flex;justify-content:center;align-items:flex-end;gap:5px;flex-wrap:nowrap;min-height:75px;padding:12px 3px 8px;overflow-x:auto;max-width:100%;scrollbar-width:thin}
-.hand .tile{width:43px;height:56px;font-size:19px;cursor:pointer;transition:transform .12s}.hand .tile:hover{transform:translateY(-5px)}
+.hand{display:flex;justify-content:center;align-items:flex-end;gap:5px;flex-wrap:nowrap;min-height:75px;padding:12px 3px 8px;overflow-x:auto;overflow-y:hidden;max-width:100%;scrollbar-width:thin;overscroll-behavior-x:contain}
+.hand .tile{width:43px;height:56px;font-size:19px;cursor:pointer;transition:transform .12s,margin .12s;flex:0 0 auto;-webkit-user-drag:none}.hand .tile:hover{transform:translateY(-5px)}
+#myHand{touch-action:none;user-select:none;position:relative;overflow:visible}#myHand.hand-overflow{justify-content:flex-start}#myHand .tile.dragging{z-index:20;position:relative;pointer-events:none;transform:translate3d(var(--drag-x,0),var(--drag-y,-12px),0) scale(1.06);box-shadow:0 12px 20px #0007;transition:transform .04s linear}#myHand .tile.drop-target{outline:2px dashed #ffe08a}
+@keyframes tileFlip{0%{filter:brightness(1.8);opacity:.25}55%{filter:brightness(1.35);opacity:1}100%{filter:brightness(1);opacity:1}}.tile.discard-anim{animation:tileFlip .38s ease-out both;transform-style:preserve-3d}.tile.discard-anim.tsumogiri{box-shadow:0 0 0 2px #f1c75b,0 2px 5px #0005}.tile.discard-anim.tedashi{box-shadow:0 0 0 2px #8fd2b4,0 2px 5px #0005}
 .actions{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:5px}.actions button{padding:8px 11px;font-size:12px}
 .status{text-align:center;color:#ffe49a;font-weight:700;font-size:12px;min-height:18px;margin-top:5px}
 .panels{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.panel h2{font-size:13px;margin:0 0 7px;color:#ffe39a}
 .score-table{width:100%;border-collapse:collapse;font-size:12px}.score-table td,.score-table th{padding:5px 4px;border-bottom:1px solid #ffffff18;text-align:left}.score-table th{color:#c7d9cf;font-weight:600}
 #log{font-size:11px;line-height:1.6;max-height:170px;overflow:auto;color:#e0e9e3}.rules{margin:12px 2px 4px;color:#c4d4cb;font-size:11px;line-height:1.7}
 .overlay{position:fixed;inset:0;background:#061b16c9;display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
-.dialog{width:min(440px,100%);background:#f6f0e2;color:#25251f;border-radius:16px;padding:20px;text-align:center;box-shadow:0 15px 40px #0008}
+.dialog{width:min(760px,100%);max-height:min(92vh,900px);overflow:auto;background:#f6f0e2;color:#25251f;border-radius:16px;padding:20px;text-align:center;box-shadow:0 15px 40px #0008}
 .dialog h3{margin:0 0 8px;font-size:21px}.dialog p{line-height:1.6;font-size:14px;white-space:pre-line}.dialog .actions{margin-top:14px}
+#dialogExtra{margin-top:12px;text-align:left}.winning-hand-wrap{padding:10px;background:#e9e1d0;border-radius:10px}.winning-hand-title{font-weight:800;font-size:13px;margin-bottom:8px}.winning-hand{display:flex;justify-content:center;align-items:flex-end;gap:5px;flex-wrap:wrap}.winning-hand .tile{width:38px;height:49px;font-size:17px}.winning-hand .winning-tile{outline:3px solid #d49b32}.score-breakdown{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px;background:#fffdf7;border-radius:8px;overflow:hidden}.score-breakdown th,.score-breakdown td{padding:7px 8px;border-bottom:1px solid #e6dece;text-align:left}.score-breakdown th{background:#e8dfcc}.score-breakdown td.num{text-align:right;font-variant-numeric:tabular-nums}.score-breakdown tr.total{font-weight:850;background:#f5e9c9}.score-section{font-size:12px;font-weight:800;color:#59665d;margin-top:10px}
 @media(max-width:700px){
  .app{padding:8px}header{align-items:flex-start}.toolbar{padding:8px}.summary{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.metric{padding:7px}.metric strong{font-size:16px}
- #table{min-height:660px;border-width:5px}.seat.left,.seat.right{width:78px;top:48%}.seat.left{left:2px}.seat.right{right:2px}
- .seat.left .river,.seat.right .river{max-width:28px;min-height:95px}.seat.left .river .tile,.seat.right .river .tile{width:19px;height:25px;margin:-3px 0}
+ #table{min-height:660px;border-width:5px}.seat.left,.seat.right{width:108px;top:48%}.seat.left{left:3px}.seat.right{right:3px}
+ .seat.left .seat-hand .tile,.seat.right .seat-hand .tile{width:20px;height:26px;margin:-4px 0}.seat.left .river,.seat.right .river{width:30px;max-width:30px;min-height:0}.seat.left .river .tile,.seat.right .river .tile{width:22px;height:29px;flex-basis:29px;margin:-3.5px 0}
  .seat.bottom{width:calc(100% - 8px);bottom:5px}.center{width:46%;min-height:90px;top:47%;padding:6px}.center-round{font-size:16px}.center-info,.wall-count{font-size:10px}
  .tile.small{width:18px;height:24px;font-size:9px}.seat.top .seat-hand{gap:2px}.seat.top .river{max-width:43vw}
  .seat.bottom .river{max-width:96vw}.hand{gap:3px;min-height:60px}.hand .tile{width:34px;height:46px;font-size:15px}.tile.drawn{margin-left:5px}
@@ -86,7 +89,7 @@ h1{font-size:clamp(22px,4vw,32px);margin:0;letter-spacing:.04em}.version{font-si
   <div class="seat left" id="seat3"><div class="player-name" id="name3">北 · CPU 3</div><div class="player-meta" id="meta3"></div><div class="player-flags" id="flags3"></div><div class="seat-hand" id="backs3"></div><div class="river" id="river3"></div></div>
   <div class="center"><div class="center-round" id="roundLabel">NeNeJong 2</div><div class="center-info" id="centerInfo">Nを設定して「新しいゲーム」を押してください。</div><div class="wall-count" id="wallLabel">全8局・親は毎局交代</div></div>
   <div class="seat bottom" id="seat0"><div class="player-name" id="name0">東 · あなた</div><div class="player-meta" id="meta0"></div><div class="player-flags" id="flags0"></div><div class="river" id="river0"></div><div class="hand" id="myHand"></div><div class="actions"><button id="discardBtn" disabled>選択牌を捨てる</button><button id="tsumoBtn" disabled>自摸和了</button><button id="hintBtn" class="secondary" disabled>ヒント</button></div><div class="status" id="status">ゲーム開始を待っています。</div></div>
-  <div class="overlay" id="overlay"><div class="dialog"><h3 id="dialogTitle"></h3><p id="dialogText"></p><div class="actions" id="dialogActions"></div></div></div>
+  <div class="overlay" id="overlay"><div class="dialog"><h3 id="dialogTitle"></h3><p id="dialogText"></p><div id="dialogExtra"></div><div class="actions" id="dialogActions"></div></div></div>
 </section>
 <div class="panels">
   <div class="panel"><h2>順位・得点</h2><table class="score-table"><thead><tr><th>席</th><th>プレイヤー</th><th>状態</th><th>得点</th></tr></thead><tbody id="scoreRows"></tbody></table></div>
@@ -107,7 +110,7 @@ function bandRows(v){const r=[];for(let k=1;k<=S.n;k++)if(v%k===0&&v/k>=1&&v/k<=
 function isSquare(v){const q=Math.sqrt(v);return Number.isInteger(q);}
 function stages(hand){const out=[];for(let k=1;k<=S.n;k++)if(hand.every(v=>bandRows(v).includes(k)))out.push(k);return out;}
 function isSquareWin(hand){return hand.length===S.m+1&&hand.every(isSquare);}
-function winInfo(hand){const rows=stages(hand);const square=isSquareWin(hand);let points=0;if(rows.length){let bonus=0;for(const v of hand){const b=bandRows(v).length;if(b===1)bonus+=20;else if(b===2)bonus+=8;}points=rows.length*(60+bonus);}else if(square){points=60;}return rows.length||square?{rows,square,points}:null;}
+function winInfo(hand){const rows=stages(hand);const square=isSquareWin(hand);let basePoints=0,bandBonus=0;if(rows.length){basePoints=rows.length*60;let perRowBonus=0;for(const v of hand){const b=bandRows(v).length;if(b===1)perRowBonus+=20;else if(b===2)perRowBonus+=8;}bandBonus=rows.length*perRowBonus;}else if(square){basePoints=60;}const points=basePoints+bandBonus;return rows.length||square?{rows,square,basePoints,bandBonus,points}:null;}
 function isTenpai(hand){return stages(hand).length>0||(hand.length===S.m&&hand.every(isSquare));}
 function readyWaitCount(hand){const held=new Set(hand);return S.wall.filter(v=>!held.has(v)&&winInfo(hand.concat(v))).length;}
 function log(msg){S.log.unshift(msg);S.log=S.log.slice(0,45);$('log').innerHTML=S.log.map(x=>'<div>• '+esc(x)+'</div>').join('');}
@@ -129,14 +132,14 @@ function render(){
     $('name'+i).textContent=`${wind} · ${NAMES[i]}${i===S.dealer?'（親）':''}`;
     $('meta'+i).textContent=`${p.score}点`;
     $('flags'+i).textContent=[p.riichi?'リーチ':'',p.tenpai?'テンパイ':''].filter(Boolean).join(' · ');
-    $('river'+i).replaceChildren(...p.river.map(v=>tile(v,true)));
+    $('river'+i).replaceChildren(...p.river.map(entry=>{const v=typeof entry==='object'?entry.value:entry;const t=tile(v,true);if(typeof entry==='object'&&entry.animate){t.classList.add('discard-anim',entry.kind);t.title=entry.kind==='tsumogiri'?'ツモ切り':'手出し';entry.animate=false;}return t;}));
     if(i!==0){const backs=$('backs'+i);backs.replaceChildren();for(let j=0;j<p.hand.length;j++)backs.append(tile('',true,true));}
     $('seat'+i).classList.toggle('active',i===S.turn&&!S.roundOver&&!S.gameOver);
   }
   const me=S.players[0];
   if(me){
     const hand=$('myHand');hand.replaceChildren();
-    me.hand.forEach((v,i)=>{const t=tile(v,false);if(i===S.drawn)t.classList.add('drawn');if(i===S.selected)t.classList.add('selected');t.addEventListener('click',()=>{if(S.turn!==0||S.phase!=='discard'||S.roundOver||S.gameOver)return;if(me.riichi&&i!==S.drawn)return;S.selected=i;render();});hand.append(t);});
+    me.hand.forEach((v,i)=>{const t=tile(v,false);t.dataset.index=String(i);if(i===S.drawn)t.classList.add('drawn');if(i===S.selected)t.classList.add('selected');t.title=me.riichi&&i!==S.drawn?'リーチ中はツモ牌のみ選択できます':`${v} — クリックで選択・ドラッグで理牌`;t.addEventListener('click',()=>{if(S.turn!==0||S.phase!=='discard'||S.roundOver||S.gameOver)return;if(me.riichi&&i!==S.drawn)return;S.selected=i;render();});hand.append(t);});hand.classList.toggle('hand-overflow',hand.scrollWidth>hand.clientWidth+2);
     $('discardBtn').disabled=!(S.turn===0&&S.phase==='discard'&&S.selected!==null&&!S.roundOver&&!S.gameOver);
     $('tsumoBtn').disabled=!(S.turn===0&&S.phase==='discard'&&S.players[0].hand.length===S.m+1&&!!winInfo(S.players[0].hand));
     $('hintBtn').disabled=!(S.turn===0&&S.phase==='discard'&&!S.roundOver&&!S.gameOver);
@@ -187,8 +190,8 @@ function cpuDiscard(){if(S.phase!=='discard'||S.turn===0||S.roundOver)return;dis
 function discardHuman(){if(S.turn!==0||S.phase!=='discard'||S.selected===null)return;discardAt(0,S.selected);}
 function discardAt(player,idx){
   const p=S.players[player];if(!Number.isInteger(idx)||idx<0||idx>=p.hand.length)return;
-  const [v]=p.hand.splice(idx,1);p.river.push(v);S.drawn=null;S.selected=null;S.pendingDiscard={player,value:v};
-  log(`${NAMES[player]}が${v}を捨てました。`);
+  const wasDrawn=idx===S.drawn;const [v]=p.hand.splice(idx,1);p.river.push({value:v,kind:wasDrawn?'tsumogiri':'tedashi',animate:true});S.drawn=null;S.selected=null;S.pendingDiscard={player,value:v};
+  log(`${NAMES[player]}が${v}を捨てました（${wasDrawn?'ツモ切り':'手出し'}）。`);
   const tenpai=isTenpai(p.hand);p.tenpai=tenpai;
   const continueAfterRiichi=()=>resolveRon(player,v);
   if(tenpai&&!p.riichi&&p.score>=8){
@@ -220,20 +223,35 @@ function advanceTurn(discarder){
 }
 function settleWin(winner,discarder,kind,info){
   if(S.roundOver||S.gameOver)return;clearTimeout(S.timer);S.roundOver=true;S.phase='over';
-  const p=S.players[winner],base=info.points+(p.riichi?20:0);let paid=[];
+  const p=S.players[winner],riichiBonus=p.riichi?20:0,subtotal=info.points+riichiBonus;
+  const winningHand=kind==='ron'?p.hand.concat(S.pendingDiscard?.value):p.hand.slice();
+  const potAward=S.pot,payments=[];
   if(kind==='ron'){
-    const mult=(winner===S.dealer||discarder===S.dealer)?1.5:1.0;
-    const amount=base*mult;S.players[discarder].score-=amount;p.score+=amount;paid.push(`${NAMES[discarder]} → ${NAMES[winner]}：${amount}点`);
+    const mult=(winner===S.dealer||discarder===S.dealer)?1.5:1.0,amount=subtotal*mult;
+    S.players[discarder].score-=amount;p.score+=amount;payments.push({payer:discarder,mult,amount});
   }else{
-    for(let i=0;i<4;i++)if(i!==winner){const mult=winner===S.dealer?0.5:(i===S.dealer?0.5:0.25),amount=base*mult;S.players[i].score-=amount;p.score+=amount;paid.push(`${NAMES[i]} → ${NAMES[winner]}：${amount}点`);}
+    for(let i=0;i<4;i++)if(i!==winner){const mult=winner===S.dealer?0.5:(i===S.dealer?0.5:0.25),amount=subtotal*mult;S.players[i].score-=amount;p.score+=amount;payments.push({payer:i,mult,amount});}
   }
-  if(S.pot){p.score+=S.pot;paid.push(`供託回収：${S.pot}点`);S.pot=0;}
-  const pattern=info.rows.length?`${info.rows.join('・')}の段（${info.rows.length}段）`:'平方数和了';
-  const msg=`${NAMES[winner]}が${kind==='ron'?'ロン':'自摸'}！ ${pattern}。和了点 ${info.points}${p.riichi?' + リーチ20':''}`;
-  log(msg+' '+paid.join(' / '));render();
+  const paymentTotal=payments.reduce((sum,x)=>sum+x.amount,0);
+  if(potAward){p.score+=potAward;S.pot=0;}
+  const pattern=info.rows.length?`${info.rows.join('・')}の段（${info.rows.length}段）`:'平方数和了',method=kind==='ron'?'ロン':'自摸';
+  const msg=`${NAMES[winner]}が${method}！ ${pattern}。和了小計 ${info.points}点${riichiBonus?' + リーチ20点':''}`;
+  log(msg+' '+payments.map(x=>`${NAMES[x.payer]}→${NAMES[winner]} ${x.amount}点`).join(' / ')+(potAward?` / 供託回収 ${potAward}点`:''));
+  render();
+  const handTiles=winningHand.map((v,i)=>`<div class="tile${kind==='ron'&&i===winningHand.length-1?' winning-tile':''}"><span class="tile-label">${v}</span></div>`).join('');
+  const payRows=payments.map(x=>`<tr><td>${NAMES[x.payer]}</td><td>${kind==='ron'?'放銃':(x.payer===S.dealer?'親':'子')}負担</td><td class="num">×${x.mult.toFixed(2)}</td><td class="num">${x.amount}点</td></tr>`).join('');
+  const breakdown=`<div class="winning-hand-wrap"><div class="winning-hand-title">和了手牌（${kind==='ron'?'ロン牌を含む':'自摸牌を含む'}）</div><div class="winning-hand">${handTiles}</div></div>
+  <div class="score-section">点数計算</div><table class="score-breakdown"><thead><tr><th>項目</th><th>計算内容</th><th class="num">点数</th></tr></thead><tbody>
+  <tr><td>基本点</td><td>${info.rows.length?info.rows.length+'段 × 60点':'平方数特殊和了'}</td><td class="num">${info.basePoints}点</td></tr>
+  <tr><td>帯点</td><td>${info.rows.length?info.rows.length+'段分の帯ボーナス':'対象外'}</td><td class="num">+${info.bandBonus}点</td></tr>
+  <tr><td>和了小計</td><td>基本点 + 帯点</td><td class="num">${info.points}点</td></tr>
+  <tr><td>リーチ</td><td>${p.riichi?'リーチ成立・加算':'なし'}</td><td class="num">+${riichiBonus}点</td></tr>
+  <tr class="total"><td>倍率適用前</td><td>和了小計 + リーチ</td><td class="num">${subtotal}点</td></tr></tbody></table>
+  <div class="score-section">${kind==='ron'?'ロン：放銃者の支払い':'自摸：各プレイヤーの支払い'}</div>
+  <table class="score-breakdown"><thead><tr><th>支払者</th><th>負担区分</th><th class="num">倍率</th><th class="num">支払点</th></tr></thead><tbody>${payRows}<tr class="total"><td colspan="3">支払合計</td><td class="num">${paymentTotal}点</td></tr></tbody></table>
+  <table class="score-breakdown"><tbody><tr><td>供託回収</td><td class="num">+${potAward}点</td></tr><tr class="total"><td>今回の獲得合計</td><td class="num">${paymentTotal+potAward}点</td></tr></tbody></table>`;
   const next=S.round<ROUNDS?'次の局へ':'最終結果を見る';
-  showDialog('和了！',msg+'\n'+paid.join('\n')+'\n\n現在の供託：'+S.pot+'点',[[next,()=>{closeDialog();nextRound();}]]);
-  say(msg);
+  showDialog('和了！',msg,[[next,()=>{closeDialog();nextRound();}]],breakdown);say(msg);
 }
 function endRound(message){
   if(S.roundOver||S.gameOver)return;S.roundOver=true;S.phase='over';clearTimeout(S.timer);
@@ -263,14 +281,41 @@ function finishGame(){
   showDialog('ゲーム終了',rows, [['もう一度遊ぶ',()=>{closeDialog();startGame();}]]);say('全8局終了。お疲れさまでした！');
 }
 function nextRound(){if(S.round>=ROUNDS){finishGame();return;}S.round++;S.dealer=(S.dealer+1)%4;startRound();}
-function closeDialog(){$('overlay').style.display='none';}
-function showDialog(title,body,buttons){$('dialogTitle').textContent=title;$('dialogText').textContent=body;$('dialogActions').replaceChildren();buttons.forEach(([label,fn])=>{const b=document.createElement('button');b.textContent=label;b.onclick=fn;$('dialogActions').append(b);});$('overlay').style.display='flex';}
+function closeDialog(){$('overlay').style.display='none';$('dialogExtra').replaceChildren();}
+function showDialog(title,body,buttons,extra=''){$('dialogTitle').textContent=title;$('dialogText').textContent=body;$('dialogExtra').innerHTML=extra;$('dialogActions').replaceChildren();buttons.forEach(([label,fn])=>{const b=document.createElement('button');b.textContent=label;b.onclick=fn;$('dialogActions').append(b);});$('overlay').style.display='flex';}
 function humanTsumo(){if(S.turn!==0||S.phase!=='discard')return;const info=winInfo(S.players[0].hand);if(info)settleWin(0,null,'tsumo',info);}
 function hint(){
   if(S.turn!==0||S.phase!=='discard')return;const p=S.players[0];if(p.riichi){say('リーチ中はツモ切りのみです。');return;}
   let best=null;for(let i=0;i<p.hand.length;i++){const rest=p.hand.filter((_,j)=>j!==i),ready=isTenpai(rest),rows=stages(rest),waits=readyWaitCount(rest),score=(ready?10000:0)+rows.length*100+waits*5+rest.reduce((s,v)=>s+(bandRows(v).length===1?20:bandRows(v).length===2?8:0),0);if(!best||score>best.score)best={v:p.hand[i],score,ready,waits};}
   say(`ヒント：${best.v}を捨てる候補。${best.ready?'テンパイになります（待ち候補 '+best.waits+' 種類）。':'テンパイにはなりません。'}`);
 }
+const dragState={from:null,moved:false,longPress:false,active:false,timer:null,startX:0,startY:0,element:null,suppressClick:false};
+function reorderHand(from,to){
+  if(S.phase!=='discard'||!Number.isInteger(from)||!Number.isInteger(to)||from===to)return;
+  const hand=S.players[0].hand;if(from<0||to<0||from>=hand.length||to>=hand.length)return;
+  const [v]=hand.splice(from,1);hand.splice(to,0,v);
+  if(Number.isInteger(S.drawn)){if(S.drawn===from)S.drawn=to;else if(from<S.drawn&&to>=S.drawn)S.drawn--;else if(from>S.drawn&&to<=S.drawn)S.drawn++;}
+  if(Number.isInteger(S.selected)){if(S.selected===from)S.selected=to;else if(from<S.selected&&to>=S.selected)S.selected--;else if(from>S.selected&&to<=S.selected)S.selected++;}
+  render();
+}
+function resetDrag(){clearTimeout(dragState.timer);if(dragState.element){dragState.element.classList.remove('dragging');dragState.element.style.removeProperty('--drag-x');dragState.element.style.removeProperty('--drag-y');}dragState.from=null;dragState.moved=false;dragState.longPress=false;dragState.active=false;dragState.element=null;document.querySelectorAll('#myHand .tile').forEach(t=>t.classList.remove('dragging','drop-target'));}
+$('myHand').addEventListener('pointerdown',e=>{
+  const el=e.target.closest('.tile');if(!el||S.phase!=='discard'||S.turn!==0)return;
+  dragState.from=Number(el.dataset.index);dragState.moved=false;dragState.longPress=false;dragState.active=e.pointerType==='mouse';dragState.startX=e.clientX;dragState.startY=e.clientY;dragState.element=el;
+  try{e.currentTarget.setPointerCapture(e.pointerId);}catch(_){}
+  if(dragState.active)el.classList.add('dragging');else dragState.timer=setTimeout(()=>{if(!dragState.element)return;dragState.longPress=true;dragState.active=true;dragState.element.classList.add('dragging');},320);
+});
+$('myHand').addEventListener('pointermove',e=>{
+  if(dragState.from===null)return;
+  if(!dragState.active){if(Math.hypot(e.clientX-dragState.startX,e.clientY-dragState.startY)>10)clearTimeout(dragState.timer);return;}
+  e.preventDefault();dragState.moved=true;const el=dragState.element;if(!el)return;
+  el.style.setProperty('--drag-x',(e.clientX-dragState.startX)+'px');el.style.setProperty('--drag-y',(e.clientY-dragState.startY-12)+'px');
+  const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('#myHand .tile');
+  if(target&&target!==el){const rect=target.getBoundingClientRect(),after=e.clientX>rect.left+rect.width/2,hand=$('myHand');if(after){if(target.nextElementSibling!==el)hand.insertBefore(el,target.nextElementSibling);}else if(target!==el.nextElementSibling){hand.insertBefore(el,target);}hand.querySelectorAll('.tile').forEach(t=>t.classList.toggle('drop-target',t===target));}
+});
+$('myHand').addEventListener('pointerup',()=>{clearTimeout(dragState.timer);if(dragState.from!==null&&dragState.active&&dragState.moved){const to=[...$('myHand').children].indexOf(dragState.element);reorderHand(dragState.from,to);dragState.suppressClick=true;}else if(dragState.longPress)dragState.suppressClick=true;resetDrag();});
+$('myHand').addEventListener('pointercancel',()=>{resetDrag();render();});
+$('myHand').addEventListener('click',e=>{if(dragState.suppressClick){dragState.suppressClick=false;e.preventDefault();e.stopPropagation();}},true);
 $('newGame').addEventListener('click',startGame);$('discardBtn').addEventListener('click',discardHuman);$('tsumoBtn').addEventListener('click',humanTsumo);$('hintBtn').addEventListener('click',hint);
 render();
 })();
