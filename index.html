@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123d32">
+<title>NeNeJong 2 v0.5.0</title>
+<style>
+:root{--felt:#17634d;--felt2:#104b3b;--gold:#e7c56b;--cream:#f5edda;--ink:#24251f;--muted:#c7d9cf;--danger:#d76b5d;--panel:#0b2b23}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#263d37,#101c19 75%);color:#f7f3e9;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit}button{border:0;border-radius:9px;padding:10px 14px;background:var(--gold);color:var(--ink);font-weight:750;cursor:pointer}
+button.secondary{background:#d9e5dd}button.danger{background:#d8796d;color:white}button:disabled{opacity:.35;cursor:not-allowed}
+.app{max-width:1180px;margin:auto;padding:12px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+h1{font-size:clamp(22px,4vw,32px);margin:0;letter-spacing:.04em}.version{font-size:12px;color:#c9d8cf;margin-left:8px}
+.toolbar,.panel{background:#ffffff12;border:1px solid #ffffff24;border-radius:13px;padding:10px 12px}
+.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.toolbar label{font-size:13px;color:#d8e4dc;display:flex;align-items:center;gap:6px}
+.toolbar input{width:64px;padding:6px;border-radius:6px;border:1px solid #b8c7bd;background:#fff;color:#222}
+.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+.metric{background:#ffffff12;border:1px solid #ffffff22;border-radius:11px;padding:9px 11px}.metric small{display:block;color:#c7d9cf;font-size:11px}.metric strong{font-size:20px}
+#table{position:relative;min-height:610px;background:linear-gradient(145deg,var(--felt),var(--felt2));border:7px solid #67482f;border-radius:24px;box-shadow:inset 0 0 0 2px #c29b5a,0 16px 40px #0007;overflow:hidden}
+#table:before{content:"";position:absolute;inset:11px;border:1px solid #ffffff20;border-radius:16px;pointer-events:none}
+.seat{position:absolute;display:flex;flex-direction:column;align-items:center;gap:4px;z-index:2;min-width:95px}
+.seat.top{top:8px;left:50%;transform:translateX(-50%);gap:2px}.seat.bottom{bottom:7px;left:50%;transform:translateX(-50%);width:min(660px,calc(100% - 170px))}
+.seat.left{left:7px;top:50%;transform:translateY(-50%);width:112px}.seat.right{right:7px;top:50%;transform:translateY(-50%);width:112px}
+.player-name{font-size:13px;font-weight:850;letter-spacing:.03em}.player-meta{font-size:11px;color:#d5e2da;text-align:center}
+.active .player-name{color:#ffe08a}.active .player-name:after{content:" ●";color:#ffe08a}
+.player-flags{font-size:10px;color:#ffe39a;min-height:13px}
+.seat-hand{display:flex;gap:3px;justify-content:center;min-height:25px;flex-wrap:wrap}
+.tile{width:34px;height:43px;background:linear-gradient(135deg,#fffef9,#eee5d3);border:1px solid #d9cfb9;border-bottom:3px solid #c8bda7;border-radius:5px;color:#24251f;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:850;box-shadow:0 2px 3px #0003;position:relative;flex:0 0 auto}
+.tile.small{width:22px;height:29px;font-size:10px}.tile.back{background:repeating-linear-gradient(45deg,#e4d5ad,#e4d5ad 4px,#d2bd8c 4px,#d2bd8c 8px);color:transparent}
+.tile .tile-label{position:relative;z-index:1;padding:0 2px;border-radius:3px;background:#fffdf0dd;line-height:1.05}
+.tile.selected{outline:3px solid #ffe08a;transform:translateY(-7px)}
+.tile.drawn{margin-left:9px}
+.river{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;max-width:min(440px,55vw);min-height:30px;align-content:center}
+.seat.left .river,.seat.right .river{width:100%;max-width:88px;min-height:110px;align-content:center;gap:2px}
+.seat.left .river{flex-direction:column;align-items:center}.seat.right .river{flex-direction:column-reverse;align-items:center}
+.seat.top .river{flex-direction:row-reverse;flex-wrap:wrap-reverse;max-width:420px}.seat.top .river .tile{transform:rotate(180deg)}
+.seat.left .river .tile{transform:rotate(90deg);margin:-4px 0}.seat.right .river .tile{transform:rotate(-90deg);margin:-4px 0}
+.seat.bottom .river{max-width:100%;min-height:28px}
+.center{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);width:min(420px,48%);min-height:105px;border:1px solid #ffffff35;border-radius:14px;background:#0a2c24b8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:10px;z-index:1}
+.center-round{font-size:20px;font-weight:900;color:#ffe39a}.center-info{font-size:12px;line-height:1.5;color:#e0e9e3}.wall-count{font-size:11px;color:#c4d8cc}
+.seat.bottom .player-meta{font-size:12px}.seat.bottom .seat-hand{display:none}
+.hand{display:flex;justify-content:center;align-items:flex-end;gap:5px;flex-wrap:nowrap;min-height:75px;padding:12px 3px 8px;overflow-x:auto;max-width:100%;scrollbar-width:thin}
+.hand .tile{width:43px;height:56px;font-size:19px;cursor:pointer;transition:transform .12s}.hand .tile:hover{transform:translateY(-5px)}
+.actions{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:5px}.actions button{padding:8px 11px;font-size:12px}
+.status{text-align:center;color:#ffe49a;font-weight:700;font-size:12px;min-height:18px;margin-top:5px}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.panel h2{font-size:13px;margin:0 0 7px;color:#ffe39a}
+.score-table{width:100%;border-collapse:collapse;font-size:12px}.score-table td,.score-table th{padding:5px 4px;border-bottom:1px solid #ffffff18;text-align:left}.score-table th{color:#c7d9cf;font-weight:600}
+#log{font-size:11px;line-height:1.6;max-height:170px;overflow:auto;color:#e0e9e3}.rules{margin:12px 2px 4px;color:#c4d4cb;font-size:11px;line-height:1.7}
+.overlay{position:fixed;inset:0;background:#061b16c9;display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.dialog{width:min(440px,100%);background:#f6f0e2;color:#25251f;border-radius:16px;padding:20px;text-align:center;box-shadow:0 15px 40px #0008}
+.dialog h3{margin:0 0 8px;font-size:21px}.dialog p{line-height:1.6;font-size:14px;white-space:pre-line}.dialog .actions{margin-top:14px}
+@media(max-width:700px){
+ .app{padding:8px}header{align-items:flex-start}.toolbar{padding:8px}.summary{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.metric{padding:7px}.metric strong{font-size:16px}
+ #table{min-height:660px;border-width:5px}.seat.left,.seat.right{width:78px;top:48%}.seat.left{left:2px}.seat.right{right:2px}
+ .seat.left .river,.seat.right .river{max-width:28px;min-height:95px}.seat.left .river .tile,.seat.right .river .tile{width:19px;height:25px;margin:-3px 0}
+ .seat.bottom{width:calc(100% - 8px);bottom:5px}.center{width:46%;min-height:90px;top:47%;padding:6px}.center-round{font-size:16px}.center-info,.wall-count{font-size:10px}
+ .tile.small{width:18px;height:24px;font-size:9px}.seat.top .seat-hand{gap:2px}.seat.top .river{max-width:43vw}
+ .seat.bottom .river{max-width:96vw}.hand{gap:3px;min-height:60px}.hand .tile{width:34px;height:46px;font-size:15px}.tile.drawn{margin-left:5px}
+ .player-name{font-size:11px}.player-meta{font-size:9px}.player-flags{font-size:9px}
+ .panels{grid-template-columns:1fr}.actions button{padding:7px 8px;font-size:11px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div><h1>NeNeJong 2 <span class="version">v0.5.0</span></h1></div>
+  <div class="toolbar">
+    <label>N <input id="nInput" type="number" min="4" max="16" value="12"></label>
+    <label>手牌枚数 <input id="mInput" type="number" min="2" max="10" value="5"></label>
+    <button id="newGame">新しいゲーム</button>
+  </div>
+</header>
+<div class="summary">
+  <div class="metric"><small>局</small><strong id="roundMetric">— / 8</strong></div>
+  <div class="metric"><small>供託</small><strong id="potMetric">0点</strong></div>
+  <div class="metric"><small>山牌</small><strong id="wallMetric">—</strong></div>
+  <div class="metric"><small>親</small><strong id="dealerMetric">—</strong></div>
+</div>
+<section id="table">
+  <div class="seat top" id="seat2"><div class="player-name" id="name2">西 · CPU 2</div><div class="player-meta" id="meta2"></div><div class="player-flags" id="flags2"></div><div class="seat-hand" id="backs2"></div><div class="river" id="river2"></div></div>
+  <div class="seat right" id="seat1"><div class="player-name" id="name1">南 · CPU 1</div><div class="player-meta" id="meta1"></div><div class="player-flags" id="flags1"></div><div class="seat-hand" id="backs1"></div><div class="river" id="river1"></div></div>
+  <div class="seat left" id="seat3"><div class="player-name" id="name3">北 · CPU 3</div><div class="player-meta" id="meta3"></div><div class="player-flags" id="flags3"></div><div class="seat-hand" id="backs3"></div><div class="river" id="river3"></div></div>
+  <div class="center"><div class="center-round" id="roundLabel">NeNeJong 2</div><div class="center-info" id="centerInfo">Nを設定して「新しいゲーム」を押してください。</div><div class="wall-count" id="wallLabel">全8局・親は毎局交代</div></div>
+  <div class="seat bottom" id="seat0"><div class="player-name" id="name0">東 · あなた</div><div class="player-meta" id="meta0"></div><div class="player-flags" id="flags0"></div><div class="river" id="river0"></div><div class="hand" id="myHand"></div><div class="actions"><button id="discardBtn" disabled>選択牌を捨てる</button><button id="tsumoBtn" disabled>自摸和了</button><button id="hintBtn" class="secondary" disabled>ヒント</button></div><div class="status" id="status">ゲーム開始を待っています。</div></div>
+  <div class="overlay" id="overlay"><div class="dialog"><h3 id="dialogTitle"></h3><p id="dialogText"></p><div class="actions" id="dialogActions"></div></div></div>
+</section>
+<div class="panels">
+  <div class="panel"><h2>順位・得点</h2><table class="score-table"><thead><tr><th>席</th><th>プレイヤー</th><th>状態</th><th>得点</th></tr></thead><tbody id="scoreRows"></tbody></table></div>
+  <div class="panel"><h2>対局ログ</h2><div id="log">ゲーム開始を待っています。</div></div>
+</div>
+<div class="rules"><strong>v0.5.0 試作ルール：</strong>4人・全8局・手牌5枚（配牌後）。各プレイヤーは配牌${S.m}枚、ツモ後の${S.m+1}枚で和了判定。牌はN×N乗法表のユニークな積。鳴きなし。複数段成立は段ごとに得点を合算。平方数6枚の特殊和了は基本点60点。リーチ後はツモ切り固定。フリテン不問。流局時は親交代。</div>
+</div>
+<script>
+(()=> {
+'use strict';
+const $=id=>document.getElementById(id);
+const NAMES=['あなた','CPU 1','CPU 2','CPU 3'],WINDS=['東','南','西','北'],ROUNDS=8;
+const COLORS=['#e85d5d','#ed9b3a','#e5c84b','#65b96d','#43b6a5','#4d91d8','#786bd0','#b36bc5','#d66b9b','#8d9b55','#a8794e','#6d9ba8','#b0a0dc','#c47c65','#7caa70','#d1a94d'];
+const S={n:12,m:5,round:0,dealer:0,turn:0,players:[],wall:[],pot:0,phase:'idle',selected:null,drawn:null,roundOver:false,gameOver:false,timer:null,log:[],pendingDiscard:null};
+function deckFor(n){const s=new Set();for(let a=1;a<=n;a++)for(let b=1;b<=n;b++)s.add(a*b);return [...s].sort((a,b)=>a-b);}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function bandRows(v){const r=[];for(let k=1;k<=S.n;k++)if(v%k===0&&v/k>=1&&v/k<=S.n)r.push(k);return r;}
+function isSquare(v){const q=Math.sqrt(v);return Number.isInteger(q);}
+function stages(hand){const out=[];for(let k=1;k<=S.n;k++)if(hand.every(v=>bandRows(v).includes(k)))out.push(k);return out;}
+function isSquareWin(hand){return hand.length===S.m+1&&hand.every(isSquare);}
+function winInfo(hand){const rows=stages(hand);const square=isSquareWin(hand);let points=0;if(rows.length){let bonus=0;for(const v of hand){const b=bandRows(v).length;if(b===1)bonus+=20;else if(b===2)bonus+=8;}points=rows.length*(60+bonus);}else if(square){points=60;}return rows.length||square?{rows,square,points}:null;}
+function isTenpai(hand){return stages(hand).length>0||(hand.length===S.m&&hand.every(isSquare));}
+function readyWaitCount(hand){const held=new Set(hand);return S.wall.filter(v=>!held.has(v)&&winInfo(hand.concat(v))).length;}
+function log(msg){S.log.unshift(msg);S.log=S.log.slice(0,45);$('log').innerHTML=S.log.map(x=>'<div>• '+esc(x)+'</div>').join('');}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function tile(v,small=false,back=false){const d=document.createElement('div');d.className='tile'+(small?' small':'')+(back?' back':'');if(back)return d;const rows=bandRows(v),start=27,end=73,w=(end-start)/Math.max(1,rows.length),stops=[];rows.forEach((k,i)=>{const a=(start+i*w).toFixed(2),b=(start+(i+1)*w).toFixed(2);stops.push(`${COLORS[(k-1)%COLORS.length]} ${a}% ${b}%`);});if(rows.length){d.style.backgroundImage=`linear-gradient(135deg,transparent ${start}%,${stops.join(', ')},transparent ${end}%)`;d.title=`${v}：${rows.map(k=>k+'の段').join('・')}（帯${rows.length}本）`;}const label=document.createElement('span');label.className='tile-label';label.textContent=v;d.append(label);return d;}
+function current(){return S.players[S.turn];}
+function schedule(ms,fn){clearTimeout(S.timer);S.timer=setTimeout(fn,ms);}
+function say(t){$('status').textContent=t;}
+function dealerName(){return NAMES[S.dealer];}
+function render(){
+  $('roundMetric').textContent=S.round?`${S.round} / ${ROUNDS}`:`— / ${ROUNDS}`;
+  $('potMetric').textContent=S.pot+'点';$('wallMetric').textContent=S.wall.length+'枚';$('dealerMetric').textContent=S.round?dealerName():'—';
+  $('roundLabel').textContent=S.round?`第 ${S.round} 局`:'NeNeJong 2';
+  $('ruleHand').textContent=S.m+'枚';$('ruleWinHand').textContent=(S.m+1)+'枚';
+  $('centerInfo').textContent=S.gameOver?'全局終了':S.roundOver?'局終了':S.phase==='idle'?'Nを設定してゲームを開始してください。':`手番：${NAMES[S.turn]} ／ ${S.phase==='discard'?'打牌':S.phase==='claim'?'ロン判定':'進行中'}`;
+  for(let i=0;i<4;i++){
+    const p=S.players[i];if(!p)continue;
+    const wind=WINDS[(i-S.dealer+4)%4];
+    $('name'+i).textContent=`${wind} · ${NAMES[i]}${i===S.dealer?'（親）':''}`;
+    $('meta'+i).textContent=`${p.score}点`;
+    $('flags'+i).textContent=[p.riichi?'リーチ':'',p.tenpai?'テンパイ':''].filter(Boolean).join(' · ');
+    $('river'+i).replaceChildren(...p.river.map(v=>tile(v,true)));
+    if(i!==0){const backs=$('backs'+i);backs.replaceChildren();for(let j=0;j<p.hand.length;j++)backs.append(tile('',true,true));}
+    $('seat'+i).classList.toggle('active',i===S.turn&&!S.roundOver&&!S.gameOver);
+  }
+  const me=S.players[0];
+  if(me){
+    const hand=$('myHand');hand.replaceChildren();
+    me.hand.forEach((v,i)=>{const t=tile(v,false);if(i===S.drawn)t.classList.add('drawn');if(i===S.selected)t.classList.add('selected');t.addEventListener('click',()=>{if(S.turn!==0||S.phase!=='discard'||S.roundOver||S.gameOver)return;if(me.riichi&&i!==S.drawn)return;S.selected=i;render();});hand.append(t);});
+    $('discardBtn').disabled=!(S.turn===0&&S.phase==='discard'&&S.selected!==null&&!S.roundOver&&!S.gameOver);
+    $('tsumoBtn').disabled=!(S.turn===0&&S.phase==='discard'&&S.players[0].hand.length===S.m+1&&!!winInfo(S.players[0].hand));
+    $('hintBtn').disabled=!(S.turn===0&&S.phase==='discard'&&!S.roundOver&&!S.gameOver);
+  }
+  $('scoreRows').innerHTML=S.players.map((p,i)=>`<tr><td>${WINDS[(i-S.dealer+4)%4]}${i===S.dealer?'★':''}</td><td>${esc(NAMES[i])}</td><td>${p.riichi?'リーチ':p.tenpai?'テンパイ':'—'}</td><td>${p.score}</td></tr>`).join('');
+}
+function startGame(){
+  clearTimeout(S.timer);const n=Number($('nInput').value),m=Number($('mInput').value);
+  if(!Number.isInteger(n)||n<4||n>16){alert('Nは4〜16で指定してください。');return;}
+  if(!Number.isInteger(m)||m<2||m>10){alert('手牌枚数は2〜10で指定してください。');return;}
+  S.n=n;S.m=m;const deck=deckFor(n);if(deck.length<m*4+1){alert(`N=${n}では牌の種類が${deck.length}種類しかないため、4人×${m}枚の配牌ができません。Nを大きくするか、手牌枚数を減らしてください。`);return;}
+  S.round=1;S.dealer=Math.floor(Math.random()*4);S.pot=0;S.log=[];S.gameOver=false;
+  S.players=NAMES.map(name=>({name,score:0,hand:[],river:[],riichi:false,tenpai:false}));
+  log(`ゲーム開始：N=${n}、手牌${S.m}枚、全8局。初期親は${NAMES[S.dealer]}。`);startRound();
+}
+function startRound(){
+  const d=shuffle(deckFor(S.n));S.wall=d.slice();S.players.forEach(p=>{p.hand=[];p.river=[];p.riichi=false;p.tenpai=false;});
+  for(let j=0;j<S.m;j++)for(let i=0;i<4;i++)S.players[i].hand.push(S.wall.pop());
+  S.turn=S.dealer;S.phase='draw';S.selected=null;S.drawn=null;S.roundOver=false;S.pendingDiscard=null;
+  log(`第${S.round}局開始。親：${NAMES[S.dealer]}。`);render();schedule(450,drawTurn);
+}
+function drawTurn(){
+  if(S.roundOver||S.gameOver)return;
+  if(!S.wall.length){endRound('山牌がなくなりました。流局です。');return;}
+  const p=current(),v=S.wall.pop();p.hand.push(v);S.drawn=p.hand.length-1;S.selected=null;S.phase='discard';p.tenpai=false;
+  log(`${NAMES[S.turn]}が自摸。${S.turn===0?'（'+v+'）':''}`);
+  const info=winInfo(p.hand);
+  render();
+  if(info){
+    if(S.turn===0){say(`自摸和了できます。成立段：${info.rows.length?info.rows.join('・')+'の段':'平方数和了'}`);}
+    else schedule(650,()=>settleWin(S.turn,null,'tsumo',info));
+  }else if(S.turn===0){say(p.riichi?'リーチ中：ツモ切りしてください。':'牌を選んで捨ててください。');}
+  else schedule(600,cpuDiscard);
+}
+function cpuChooseDiscard(p){
+  if(p.riichi)return S.drawn;
+  let best=-Infinity,bestIdx=0;
+  for(let i=0;i<p.hand.length;i++){
+    const rest=p.hand.filter((_,j)=>j!==i),rows=stages(rest);
+    const ready=isTenpai(rest),waits=readyWaitCount(rest);
+    const bonus=rest.reduce((s,v)=>s+(bandRows(v).length===1?20:bandRows(v).length===2?8:0),0);
+    const score=(ready?10000:0)+rows.length*500+Math.min(waits,20)*10+bonus+Math.random()*3;
+    if(score>best){best=score;bestIdx=i;}
+  }
+  return bestIdx;
+}
+function cpuDiscard(){if(S.phase!=='discard'||S.turn===0||S.roundOver)return;discardAt(S.turn,cpuChooseDiscard(current()));}
+function discardHuman(){if(S.turn!==0||S.phase!=='discard'||S.selected===null)return;discardAt(0,S.selected);}
+function discardAt(player,idx){
+  const p=S.players[player];if(!Number.isInteger(idx)||idx<0||idx>=p.hand.length)return;
+  const [v]=p.hand.splice(idx,1);p.river.push(v);S.drawn=null;S.selected=null;S.pendingDiscard={player,value:v};
+  log(`${NAMES[player]}が${v}を捨てました。`);
+  const tenpai=isTenpai(p.hand);p.tenpai=tenpai;
+  const continueAfterRiichi=()=>resolveRon(player,v);
+  if(tenpai&&!p.riichi&&p.score>=8){
+    if(player===0){
+      showDialog('リーチしますか？',`テンパイです。待ち牌候補：${readyWaitCount(p.hand)}種類\nリーチすると8点を供託し、以後はツモ切りになります。和了時は20点追加。`,[
+        ['リーチ',()=>{closeDialog();declareRiichi(player);continueAfterRiichi();}],
+        ['リーチしない',()=>{closeDialog();continueAfterRiichi();}]
+      ]);render();return;
+    }else{declareRiichi(player);}
+  }
+  continueAfterRiichi();render();
+}
+function declareRiichi(i){const p=S.players[i];if(p.riichi||p.score<8)return;p.riichi=true;p.score-=8;S.pot+=8;log(`${NAMES[i]}がリーチ。供託8点。`);render();}
+function resolveRon(discarder,value){
+  const candidates=[];
+  for(let step=1;step<=3;step++){const i=(discarder+step)%4,p=S.players[i],info=winInfo(p.hand.concat(value));if(info)candidates.push({i,info});}
+  if(!candidates.length){advanceTurn(discarder);return;}
+  const first=candidates[0];
+  if(first.i===0){
+    showDialog('ロンできます！',`${value}で和了できます。\n成立段：${first.info.rows.length?first.info.rows.join('・')+'の段':'平方数和了'}\n（頭ハネ：あなたが最優先）`,[
+      ['ロン',()=>{closeDialog();settleWin(0,discarder,'ron',first.info);}],
+      ['見逃す',()=>{closeDialog();if(candidates[1])settleWin(candidates[1].i,discarder,'ron',candidates[1].info);else advanceTurn(discarder);}]
+    ]);say('ロンできます。');render();return;
+  }
+  settleWin(first.i,discarder,'ron',first.info);
+}
+function advanceTurn(discarder){
+  S.pendingDiscard=null;S.turn=(discarder+1)%4;S.phase='draw';S.selected=null;S.drawn=null;render();schedule(S.turn===0?350:600,drawTurn);
+}
+function settleWin(winner,discarder,kind,info){
+  if(S.roundOver||S.gameOver)return;clearTimeout(S.timer);S.roundOver=true;S.phase='over';
+  const p=S.players[winner],base=info.points+(p.riichi?20:0);let paid=[];
+  if(kind==='ron'){
+    const mult=(winner===S.dealer||discarder===S.dealer)?1.5:1.0;
+    const amount=base*mult;S.players[discarder].score-=amount;p.score+=amount;paid.push(`${NAMES[discarder]} → ${NAMES[winner]}：${amount}点`);
+  }else{
+    for(let i=0;i<4;i++)if(i!==winner){const mult=winner===S.dealer?0.5:(i===S.dealer?0.5:0.25),amount=base*mult;S.players[i].score-=amount;p.score+=amount;paid.push(`${NAMES[i]} → ${NAMES[winner]}：${amount}点`);}
+  }
+  if(S.pot){p.score+=S.pot;paid.push(`供託回収：${S.pot}点`);S.pot=0;}
+  const pattern=info.rows.length?`${info.rows.join('・')}の段（${info.rows.length}段）`:'平方数和了';
+  const msg=`${NAMES[winner]}が${kind==='ron'?'ロン':'自摸'}！ ${pattern}。和了点 ${info.points}${p.riichi?' + リーチ20':''}`;
+  log(msg+' '+paid.join(' / '));render();
+  const next=S.round<ROUNDS?'次の局へ':'最終結果を見る';
+  showDialog('和了！',msg+'\n'+paid.join('\n')+'\n\n現在の供託：'+S.pot+'点',[[next,()=>{closeDialog();nextRound();}]]);
+  say(msg);
+}
+function endRound(message){
+  if(S.roundOver||S.gameOver)return;S.roundOver=true;S.phase='over';clearTimeout(S.timer);
+  const ready=S.players.map((p,i)=>({i,ready:isTenpai(p.hand)}));ready.forEach(x=>S.players[x.i].tenpai=x.ready);
+  const ten=ready.filter(x=>x.ready),not=ready.filter(x=>!x.ready);
+  if(ten.length===1){not.forEach(x=>S.players[x.i].score-=8);S.players[ten[0].i].score+=24;}
+  else if(ten.length===2){not.forEach(x=>S.players[x.i].score-=8);ten.forEach(x=>S.players[x.i].score+=8);}
+  else if(ten.length===3){S.players[not[0].i].score-=24;ten.forEach(x=>S.players[x.i].score+=8);}
+  log(`${message} テンパイ：${ten.length}人、ノーテン：${not.length}人。`);
+  if(S.round===ROUNDS&&S.pot){const leaders=topPlayers();let recipient=leaders[0];if(leaders.length>1)recipient=tieBreak(leaders,'最終局供託の配分');S.players[recipient].score+=S.pot;log(`最終局流局：総合1位 ${NAMES[recipient]} が供託${S.pot}点を獲得。`);S.pot=0;}
+  render();
+  showDialog('流局',`${message}\nテンパイ：${ten.map(x=>NAMES[x.i]).join('、')||'なし'}\nノーテン罰符を精算しました。`,[[S.round<ROUNDS?'次の局へ':'最終結果を見る',()=>{closeDialog();nextRound();}]]);
+}
+function topPlayers(){const max=Math.max(...S.players.map(p=>p.score));return S.players.map((p,i)=>({i,score:p.score})).filter(x=>x.score===max).map(x=>x.i);}
+function tieBreak(group,label){
+  let remaining=group.slice(),round=0,last={};
+  while(remaining.length>1&&round<100){round++;const vals=remaining.map(i=>({i,v:1+Math.floor(Math.random()*S.n)}));last=Object.fromEntries(vals.map(x=>[x.i,x.v]));const max=Math.max(...vals.map(x=>x.v));remaining=vals.filter(x=>x.v===max).map(x=>x.i);log(`${label} 抽選：${vals.map(x=>NAMES[x.i]+'='+x.v).join('、')}`);}
+  return remaining[0];
+}
+function finishGame(){
+  S.gameOver=true;S.phase='over';let sorted=S.players.map((p,i)=>({i,score:p.score}));
+  sorted.sort((a,b)=>b.score-a.score);
+  const groups=[];for(const x of sorted){let g=groups.find(g=>g.score===x.score);if(!g){g={score:x.score,ids:[]};groups.push(g);}g.ids.push(x.i);}
+  const final=[];for(const g of groups){let ids=g.ids.slice();while(ids.length>1){const winner=tieBreak(ids,'最終順位決定');final.push(winner);ids=ids.filter(i=>i!==winner);}if(ids.length)final.push(ids[0]);}
+  const rows=final.map((i,rank)=>`${rank+1}位　${NAMES[i]}　${S.players[i].score}点`).join('\n');
+  log('全8局終了。最終順位を確定しました。');render();
+  showDialog('ゲーム終了',rows, [['もう一度遊ぶ',()=>{closeDialog();startGame();}]]);say('全8局終了。お疲れさまでした！');
+}
+function nextRound(){if(S.round>=ROUNDS){finishGame();return;}S.round++;S.dealer=(S.dealer+1)%4;startRound();}
+function closeDialog(){$('overlay').style.display='none';}
+function showDialog(title,body,buttons){$('dialogTitle').textContent=title;$('dialogText').textContent=body;$('dialogActions').replaceChildren();buttons.forEach(([label,fn])=>{const b=document.createElement('button');b.textContent=label;b.onclick=fn;$('dialogActions').append(b);});$('overlay').style.display='flex';}
+function humanTsumo(){if(S.turn!==0||S.phase!=='discard')return;const info=winInfo(S.players[0].hand);if(info)settleWin(0,null,'tsumo',info);}
+function hint(){
+  if(S.turn!==0||S.phase!=='discard')return;const p=S.players[0];if(p.riichi){say('リーチ中はツモ切りのみです。');return;}
+  let best=null;for(let i=0;i<p.hand.length;i++){const rest=p.hand.filter((_,j)=>j!==i),ready=isTenpai(rest),rows=stages(rest),waits=readyWaitCount(rest),score=(ready?10000:0)+rows.length*100+waits*5+rest.reduce((s,v)=>s+(bandRows(v).length===1?20:bandRows(v).length===2?8:0),0);if(!best||score>best.score)best={v:p.hand[i],score,ready,waits};}
+  say(`ヒント：${best.v}を捨てる候補。${best.ready?'テンパイになります（待ち候補 '+best.waits+' 種類）。':'テンパイにはなりません。'}`);
+}
+$('newGame').addEventListener('click',startGame);$('discardBtn').addEventListener('click',discardHuman);$('tsumoBtn').addEventListener('click',humanTsumo);$('hintBtn').addEventListener('click',hint);
+render();
+})();
+</script>
+</body>
+</html>
