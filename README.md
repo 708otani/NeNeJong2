@@ -1,1 +1,41 @@
-# NeNeJong2
+# NeNeJong 2
+
+**Version: v0.5.0 (prototype)**
+
+NeNeJong 2 is a four-player, mahjong-inspired game based on the distinct products in an N×N multiplication table.
+
+## Run
+
+Open `index.html` in a modern browser. No build step, server, or dependencies are required. The game is responsive and intended to work on desktop and mobile browsers.
+
+## Settings
+
+- **N**: multiplication-table size (4–16).
+- **Hand size M**: configurable from 2 to 10 tiles per player.
+- The game checks that the selected N/M combination leaves enough distinct tile types for all four initial hands and at least one wall tile.
+
+## v0.5.0 rules implemented
+
+- 4 players: human + 3 CPU opponents.
+- 8 fixed rounds; dealer rotates after every round, including a draw.
+- Tile set: unique products `a*b` for `1 <= a,b <= N`, one tile per distinct product.
+- A normal win occurs when all M+1 tiles belong to at least one common multiplication row.
+- If multiple rows are completed, score each completed row independently and add the row scores.
+- Per completed row: 60 base points +20 for each 1-band tile +8 for each 2-band tile. Tiles with 3+ bands add no tile bonus.
+- An (M+1)-tile all-square hand is a special 60-point win if no multiplication-row win is also present.
+- Ron and tsumo are supported. Multiple ron claims use head-bump: the nearest eligible player clockwise from the discarder wins.
+- Furiten is not enforced.
+- Riichi is available after discarding into tenpai: pay 8 points into the pot, then draw-discard only. A riichi win adds 20 points before payment multipliers. The winner collects the pot.
+- Ron: child-on-child 1.0×; if the winner is dealer or the discarder is dealer, 1.5×.
+- Tsumo by dealer: each child pays 0.5×. Tsumo by child: dealer pays 0.5× and each other child pays 0.25×.
+- Draw penalty pool is 24 points: 1 tenpai gets 24; 2 tenpai split 8 each; 3 tenpai get 8 each; 0 or 4 tenpai means no transfer.
+- Dealer changes after every round.
+- Riichi pot carries over on an ordinary draw. If the eighth round ends in a draw, the current overall leader receives the pot. If the eighth round ends with a win, the winner collects it.
+- Final exact-score ties are settled by repeated independent draws of a number from 1 to N; the higher number wins, and tied draws are repeated.
+
+## Notes / prototype limitations
+
+- This is an initial playable prototype, not a fully balanced release.
+- CPU strategy is heuristic and deliberately simple.
+- Tenpai is evaluated structurally: the M-tile hand must already share a row, or consist entirely of squares. The wait-count hint checks tiles still in the wall.
+- The square-only special win is treated as a 60-point alternative; if the same hand also completes one or more multiplication rows, row scoring takes precedence.
