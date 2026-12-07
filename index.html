@@ -40,7 +40,8 @@ h1{font-size:clamp(22px,4vw,32px);margin:0;letter-spacing:.04em}.version{font-si
 .seat.left .river .tile{transform:rotate(90deg);margin:-4px 0}.seat.right .river .tile{transform:rotate(-90deg);margin:-4px 0}
 .seat.bottom .river{max-width:100%;min-height:28px}
 .center{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);width:min(420px,48%);min-height:105px;border:1px solid #ffffff35;border-radius:14px;background:#0a2c24b8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:10px;z-index:1}
-.center-round{font-size:20px;font-weight:900;color:#ffe39a}.center-info{font-size:12px;line-height:1.5;color:#e0e9e3}.wall-count{font-size:11px;color:#c4d8cc}\n.riichi-sticks{display:flex;justify-content:center;align-items:center;gap:4px;flex-wrap:wrap;max-width:100%;min-height:12px;margin-top:2px}.riichi-stick{width:31px;height:10px;border-radius:7px;background:linear-gradient(180deg,#fff 0%,#e9e9e9 100%);border:1px solid #c9c9c9;box-shadow:0 1px 2px #0005;display:flex;align-items:center;justify-content:center;color:#222;font-size:12px;font-weight:900;line-height:1}.riichi-announcement{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);z-index:8;pointer-events:none;padding:10px 24px;border:2px solid #ffe08a;border-radius:14px;background:#102b22ed;color:#ffe08a;font-size:clamp(26px,6vw,42px);font-weight:950;letter-spacing:.12em;text-shadow:0 2px 5px #0009;box-shadow:0 8px 28px #0008;animation:riichiPop 1s ease-out both}@keyframes riichiPop{0%{opacity:0;transform:translate(-50%,-35%) scale(.72)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}28%{transform:translate(-50%,-50%) scale(1)}82%{opacity:1}100%{opacity:0;transform:translate(-50%,-62%) scale(.96)}}
+.center-round{font-size:20px;font-weight:900;color:#ffe39a}.center-info{font-size:12px;line-height:1.5;color:#e0e9e3}.wall-count{font-size:11px;color:#c4d8cc}
+.riichi-sticks{display:flex;justify-content:center;align-items:center;gap:4px;flex-wrap:wrap;max-width:100%;min-height:12px;margin-top:2px}.riichi-stick{width:31px;height:10px;border-radius:7px;background:linear-gradient(180deg,#fff 0%,#e9e9e9 100%);border:1px solid #c9c9c9;box-shadow:0 1px 2px #0005;display:flex;align-items:center;justify-content:center;color:#222;font-size:12px;font-weight:900;line-height:1}.riichi-announcement{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);z-index:8;pointer-events:none;padding:10px 24px;border:2px solid #ffe08a;border-radius:14px;background:#102b22ed;color:#ffe08a;font-size:clamp(26px,6vw,42px);font-weight:950;letter-spacing:.12em;text-shadow:0 2px 5px #0009;box-shadow:0 8px 28px #0008;animation:riichiPop 1s ease-out both}@keyframes riichiPop{0%{opacity:0;transform:translate(-50%,-35%) scale(.72)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}28%{transform:translate(-50%,-50%) scale(1)}82%{opacity:1}100%{opacity:0;transform:translate(-50%,-62%) scale(.96)}}
 .seat.bottom .player-meta{font-size:12px}.seat.bottom .seat-hand{display:none}
 .hand{display:flex;justify-content:center;align-items:flex-end;gap:5px;flex-wrap:nowrap;min-height:75px;padding:12px 3px 8px;overflow-x:auto;overflow-y:hidden;max-width:100%;scrollbar-width:thin;overscroll-behavior-x:contain}
 .hand .tile{width:43px;height:56px;font-size:19px;cursor:pointer;transition:transform .12s,margin .12s;flex:0 0 auto;-webkit-user-drag:none}.hand .tile:hover{transform:translateY(-5px)}
@@ -122,7 +123,8 @@ function say(t){$('status').textContent=t;}
 function dealerName(){return NAMES[S.dealer];}
 function render(){
   $('roundMetric').textContent=S.round?`${S.round} / ${ROUNDS}`:`— / ${ROUNDS}`;
-  $('potMetric').textContent=S.pot+'点';$('wallMetric').textContent=S.wall.length+'枚';$('dealerMetric').textContent=S.round?dealerName():'—';\n  const stickCount=Math.floor(S.pot/8);$('riichiSticks').replaceChildren(...Array.from({length:stickCount},()=>{const stick=document.createElement('span');stick.className='riichi-stick';stick.innerHTML='<span>∞</span>';return stick;}));
+  $('potMetric').textContent=S.pot+'点';$('wallMetric').textContent=S.wall.length+'枚';$('dealerMetric').textContent=S.round?dealerName():'—';
+  const stickCount=Math.floor(S.pot/8);$('riichiSticks').replaceChildren(...Array.from({length:stickCount},()=>{const stick=document.createElement('span');stick.className='riichi-stick';stick.innerHTML='<span>∞</span>';return stick;}));
   $('roundLabel').textContent=S.round?`第 ${S.round} 局`:'NeNeJong 2';
   $('ruleHand').textContent=S.m+'枚';$('ruleDealHand').textContent=S.m+'枚';$('ruleWinHand').textContent=(S.m+1)+'枚';$('ruleSquareHand').textContent=(S.m+1)+'枚';
   $('centerInfo').textContent=S.gameOver?'全局終了':S.roundOver?'局終了':S.phase==='idle'?'Nを設定してゲームを開始してください。':`手番：${NAMES[S.turn]} ／ ${S.phase==='discard'?'打牌':S.phase==='claim'?'ロン判定':'進行中'}`;
@@ -224,7 +226,8 @@ function discardAt(player,idx){
   }
   continueAfterRiichi();render();
 }
-function showRiichiAnnouncement(i){const el=document.createElement('div');el.className='riichi-announcement';el.textContent=`${NAMES[i]} リーチ！`;$('table').append(el);el.addEventListener('animationend',()=>el.remove(),{once:true});}\nfunction declareRiichi(i){const p=S.players[i];if(p.riichi||p.score<8)return;p.riichi=true;p.score-=8;S.pot+=8;log(`${NAMES[i]}がリーチ。供託8点。`);render();showRiichiAnnouncement(i);}
+function showRiichiAnnouncement(i){const el=document.createElement('div');el.className='riichi-announcement';el.textContent=`${NAMES[i]} リーチ！`;$('table').append(el);el.addEventListener('animationend',()=>el.remove(),{once:true});}
+function declareRiichi(i){const p=S.players[i];if(p.riichi||p.score<8)return;p.riichi=true;p.score-=8;S.pot+=8;log(`${NAMES[i]}がリーチ。供託8点。`);render();showRiichiAnnouncement(i);}
 function resolveRon(discarder,value){
   const candidates=[];
   for(let step=1;step<=3;step++){const i=(discarder+step)%4,p=S.players[i],info=winInfo(p.hand.concat(value));if(info)candidates.push({i,info});}
