@@ -22,7 +22,7 @@ Open `index.html` in a modern browser. No build step, server, or dependencies ar
 - A normal win occurs when all M+1 tiles belong to at least one common multiplication row.
 - If multiple rows are completed, score each completed row independently and add the row scores.
 - Per completed row: 60 base points +20 for each 1-band tile +8 for each 2-band tile. Tiles with 3+ bands add no tile bonus.
-- An (M+1)-tile all-square hand is a special 60-point win if no multiplication-row win is also present.
+- An (M+1)-tile all-square hand is a special 60-point win if no multiplication-row win is also present. Square wins also receive the same per-tile band bonus: +20 for each 1-band tile and +8 for each 2-band tile.
 - Ron and tsumo are supported. Multiple ron claims use head-bump: the nearest eligible player clockwise from the discarder wins.
 - Furiten is not enforced.
 - Riichi is available after discarding into tenpai: pay 8 points into the pot, then draw-discard only. A riichi win adds 20 points before payment multipliers. The winner collects the pot. The declaration briefly displays a 1-second “Riichi!” popup. Each 8-point deposit appears as a white horizontal stick marked ∞ beside the declarer's river: above the human player's river, below the opposite player's river, and rotated 90 degrees on the inner side of each left/right player's river.
