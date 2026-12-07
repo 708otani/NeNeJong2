@@ -23,8 +23,8 @@ h1{font-size:clamp(22px,4vw,32px);margin:0;letter-spacing:.04em}.version{font-si
 #table:before{content:"";position:absolute;inset:11px;border:1px solid #ffffff20;border-radius:16px;pointer-events:none}
 .seat{position:absolute;display:flex;flex-direction:column;align-items:center;gap:4px;z-index:2;min-width:95px}
 .seat.top{top:8px;left:50%;transform:translateX(-50%);gap:2px}.seat.bottom{bottom:7px;left:50%;transform:translateX(-50%);width:min(660px,calc(100% - 170px))}
-.seat.left{left:10px;top:51%;transform:translateY(-50%);width:124px;display:grid;grid-template-columns:minmax(0,1fr) 34px;grid-template-rows:auto auto auto 1fr;align-items:center;justify-items:center;column-gap:4px;row-gap:2px}.seat.right{right:10px;top:51%;transform:translateY(-50%);width:124px;display:grid;grid-template-columns:34px minmax(0,1fr);grid-template-rows:auto auto auto 1fr;align-items:center;justify-items:center;column-gap:4px;row-gap:2px}
-.seat.left .player-name,.seat.left .player-meta,.seat.left .player-flags,.seat.right .player-name,.seat.right .player-meta,.seat.right .player-flags{grid-column:1/-1;white-space:nowrap}.seat.left .seat-hand{grid-column:1;grid-row:4;order:initial}.seat.left .river{grid-column:2;grid-row:4;order:initial}.seat.right .river{grid-column:1;grid-row:4;order:initial}.seat.right .seat-hand{grid-column:2;grid-row:4;order:initial}.player-name{font-size:13px;font-weight:850;letter-spacing:.03em}.player-meta{font-size:11px;color:#d5e2da;text-align:center}
+.seat.left{left:10px;top:51%;transform:translateY(-50%);width:136px;display:grid;grid-template-columns:minmax(0,1fr) 34px 12px;grid-template-rows:auto auto auto 1fr;align-items:center;justify-items:center;column-gap:4px;row-gap:2px}.seat.right{right:10px;top:51%;transform:translateY(-50%);width:136px;display:grid;grid-template-columns:12px 34px minmax(0,1fr);grid-template-rows:auto auto auto 1fr;align-items:center;justify-items:center;column-gap:4px;row-gap:2px}
+.seat.left .player-name,.seat.left .player-meta,.seat.left .player-flags,.seat.right .player-name,.seat.right .player-meta,.seat.right .player-flags{grid-column:1/-1;white-space:nowrap}.seat.left .seat-hand{grid-column:1;grid-row:4;order:initial}.seat.left .river{grid-column:2;grid-row:4;order:initial}.seat.right .riichi-rack{grid-column:1;grid-row:4}.seat.right .river{grid-column:2;grid-row:4;order:initial}.seat.right .seat-hand{grid-column:3;grid-row:4;order:initial}.player-name{font-size:13px;font-weight:850;letter-spacing:.03em}.player-meta{font-size:11px;color:#d5e2da;text-align:center}
 .active .player-name{color:#ffe08a}.active .player-name:after{content:" ●";color:#ffe08a}
 .player-flags{font-size:10px;color:#ffe39a;min-height:13px}
 .seat-hand{display:flex;gap:3px;justify-content:center;min-height:25px;flex-wrap:wrap}
@@ -41,7 +41,7 @@ h1{font-size:clamp(22px,4vw,32px);margin:0;letter-spacing:.04em}.version{font-si
 .seat.bottom .river{max-width:100%;min-height:28px}
 .center{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);width:min(420px,48%);min-height:105px;border:1px solid #ffffff35;border-radius:14px;background:#0a2c24b8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:10px;z-index:1}
 .center-round{font-size:20px;font-weight:900;color:#ffe39a}.center-info{font-size:12px;line-height:1.5;color:#e0e9e3}.wall-count{font-size:11px;color:#c4d8cc}
-.riichi-sticks{display:flex;justify-content:center;align-items:center;gap:4px;flex-wrap:wrap;max-width:100%;min-height:12px;margin-top:2px}.riichi-stick{width:31px;height:10px;border-radius:7px;background:linear-gradient(180deg,#fff 0%,#e9e9e9 100%);border:1px solid #c9c9c9;box-shadow:0 1px 2px #0005;display:flex;align-items:center;justify-content:center;color:#222;font-size:12px;font-weight:900;line-height:1}.riichi-announcement{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);z-index:8;pointer-events:none;padding:10px 24px;border:2px solid #ffe08a;border-radius:14px;background:#102b22ed;color:#ffe08a;font-size:clamp(26px,6vw,42px);font-weight:950;letter-spacing:.12em;text-shadow:0 2px 5px #0009;box-shadow:0 8px 28px #0008;animation:riichiPop 1s ease-out both}@keyframes riichiPop{0%{opacity:0;transform:translate(-50%,-35%) scale(.72)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}28%{transform:translate(-50%,-50%) scale(1)}82%{opacity:1}100%{opacity:0;transform:translate(-50%,-62%) scale(.96)}}
+.riichi-rack{display:flex;justify-content:center;align-items:center;gap:4px;flex-wrap:wrap;min-height:12px;max-width:100%;pointer-events:none}.riichi-stick{width:31px;height:10px;border-radius:7px;background:linear-gradient(180deg,#fff 0%,#e9e9e9 100%);border:1px solid #c9c9c9;box-shadow:0 1px 2px #0005;display:flex;align-items:center;justify-content:center;color:#222;font-size:12px;font-weight:900;line-height:1}.seat.top .riichi-rack{margin-top:2px}.seat.bottom .riichi-rack{margin-bottom:2px}.seat.left .riichi-rack,.seat.right .riichi-rack{flex-direction:column;flex-wrap:nowrap;min-width:12px;min-height:0;gap:4px}.seat.left .riichi-rack{grid-column:3;grid-row:4}.seat.right .riichi-rack{grid-column:1;grid-row:4}.seat.left .riichi-stick,.seat.right .riichi-stick{transform:rotate(90deg);flex:0 0 31px}.riichi-announcement{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);z-index:8;pointer-events:none;padding:10px 24px;border:2px solid #ffe08a;border-radius:14px;background:#102b22ed;color:#ffe08a;font-size:clamp(26px,6vw,42px);font-weight:950;letter-spacing:.12em;text-shadow:0 2px 5px #0009;box-shadow:0 8px 28px #0008;animation:riichiPop 1s ease-out both}@keyframes riichiPop{0%{opacity:0;transform:translate(-50%,-35%) scale(.72)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}28%{transform:translate(-50%,-50%) scale(1)}82%{opacity:1}100%{opacity:0;transform:translate(-50%,-62%) scale(.96)}}
 .seat.bottom .player-meta{font-size:12px}.seat.bottom .seat-hand{display:none}
 .hand{display:flex;justify-content:center;align-items:flex-end;gap:5px;flex-wrap:nowrap;min-height:75px;padding:12px 3px 8px;overflow-x:auto;overflow-y:hidden;max-width:100%;scrollbar-width:thin;overscroll-behavior-x:contain}
 .hand .tile{width:43px;height:56px;font-size:19px;cursor:pointer;transition:transform .12s,margin .12s;flex:0 0 auto;-webkit-user-drag:none}.hand .tile:hover{transform:translateY(-5px)}
@@ -58,7 +58,7 @@ h1{font-size:clamp(22px,4vw,32px);margin:0;letter-spacing:.04em}.version{font-si
 #dialogExtra{margin-top:12px;text-align:left}.winning-hand-wrap{padding:10px;background:#e9e1d0;border-radius:10px}.winning-hand-title{font-weight:800;font-size:13px;margin-bottom:8px}.winning-hand{display:flex;justify-content:center;align-items:flex-end;gap:5px;flex-wrap:wrap}.winning-hand .tile{width:38px;height:49px;font-size:17px}.winning-hand .winning-tile{outline:3px solid #d49b32}.score-breakdown{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px;background:#fffdf7;border-radius:8px;overflow:hidden}.score-breakdown th,.score-breakdown td{padding:7px 8px;border-bottom:1px solid #e6dece;text-align:left}.score-breakdown th{background:#e8dfcc}.score-breakdown td.num{text-align:right;font-variant-numeric:tabular-nums}.score-breakdown tr.total{font-weight:850;background:#f5e9c9}.score-section{font-size:12px;font-weight:800;color:#59665d;margin-top:10px}
 @media(max-width:700px){
  .app{padding:8px}header{align-items:flex-start}.toolbar{padding:8px}.summary{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.metric{padding:7px}.metric strong{font-size:16px}
- #table{min-height:660px;border-width:5px}.seat.left,.seat.right{width:108px;top:48%}.seat.left{left:3px}.seat.right{right:3px}
+ #table{min-height:660px;border-width:5px}.seat.left,.seat.right{width:120px;top:48%}.seat.left{left:3px}.seat.right{right:3px}
  .seat.left .seat-hand .tile,.seat.right .seat-hand .tile{width:20px;height:26px;margin:-4px 0}.seat.left .river,.seat.right .river{width:30px;max-width:30px;min-height:0}.seat.left .river .tile,.seat.right .river .tile{width:22px;height:29px;flex-basis:29px;margin:-3.5px 0}
  .seat.bottom{width:calc(100% - 8px);bottom:5px}.center{width:46%;min-height:90px;top:47%;padding:6px}.center-round{font-size:16px}.center-info,.wall-count{font-size:10px}
  .tile.small{width:18px;height:24px;font-size:9px}.seat.top .seat-hand{gap:2px}.seat.top .river{max-width:43vw}
@@ -85,11 +85,11 @@ h1{font-size:clamp(22px,4vw,32px);margin:0;letter-spacing:.04em}.version{font-si
   <div class="metric"><small>親</small><strong id="dealerMetric">—</strong></div>
 </div>
 <section id="table">
-  <div class="seat top" id="seat2"><div class="player-name" id="name2">西 · CPU 2</div><div class="player-meta" id="meta2"></div><div class="player-flags" id="flags2"></div><div class="seat-hand" id="backs2"></div><div class="river" id="river2"></div></div>
-  <div class="seat right" id="seat1"><div class="player-name" id="name1">南 · CPU 1</div><div class="player-meta" id="meta1"></div><div class="player-flags" id="flags1"></div><div class="seat-hand" id="backs1"></div><div class="river" id="river1"></div></div>
-  <div class="seat left" id="seat3"><div class="player-name" id="name3">北 · CPU 3</div><div class="player-meta" id="meta3"></div><div class="player-flags" id="flags3"></div><div class="seat-hand" id="backs3"></div><div class="river" id="river3"></div></div>
-  <div class="center"><div class="center-round" id="roundLabel">NeNeJong 2</div><div class="center-info" id="centerInfo">Nを設定して「新しいゲーム」を押してください。</div><div class="wall-count" id="wallLabel">全8局・親は毎局交代</div><div class="riichi-sticks" id="riichiSticks" aria-label="供託立直棒"></div></div>
-  <div class="seat bottom" id="seat0"><div class="player-name" id="name0">東 · あなた</div><div class="player-meta" id="meta0"></div><div class="player-flags" id="flags0"></div><div class="river" id="river0"></div><div class="hand" id="myHand"></div><div class="actions"><button id="discardBtn" disabled>選択牌を捨てる</button><button id="tsumoBtn" disabled>自摸和了</button><button id="hintBtn" class="secondary" disabled>ヒント</button></div><div class="status" id="status">ゲーム開始を待っています。</div></div>
+  <div class="seat top" id="seat2"><div class="player-name" id="name2">西 · CPU 2</div><div class="player-meta" id="meta2"></div><div class="player-flags" id="flags2"></div><div class="seat-hand" id="backs2"></div><div class="river" id="river2"></div><div class="riichi-rack" id="rack2"></div></div>
+  <div class="seat right" id="seat1"><div class="player-name" id="name1">南 · CPU 1</div><div class="player-meta" id="meta1"></div><div class="player-flags" id="flags1"></div><div class="riichi-rack" id="rack1"></div><div class="seat-hand" id="backs1"></div><div class="river" id="river1"></div></div>
+  <div class="seat left" id="seat3"><div class="player-name" id="name3">北 · CPU 3</div><div class="player-meta" id="meta3"></div><div class="player-flags" id="flags3"></div><div class="seat-hand" id="backs3"></div><div class="river" id="river3"></div><div class="riichi-rack" id="rack3"></div></div>
+  <div class="center"><div class="center-round" id="roundLabel">NeNeJong 2</div><div class="center-info" id="centerInfo">Nを設定して「新しいゲーム」を押してください。</div><div class="wall-count" id="wallLabel">全8局・親は毎局交代</div></div>
+  <div class="seat bottom" id="seat0"><div class="player-name" id="name0">東 · あなた</div><div class="player-meta" id="meta0"></div><div class="player-flags" id="flags0"></div><div class="riichi-rack" id="rack0"></div><div class="river" id="river0"></div><div class="hand" id="myHand"></div><div class="actions"><button id="discardBtn" disabled>選択牌を捨てる</button><button id="tsumoBtn" disabled>自摸和了</button><button id="hintBtn" class="secondary" disabled>ヒント</button></div><div class="status" id="status">ゲーム開始を待っています。</div></div>
   <div class="overlay" id="overlay"><div class="dialog"><h3 id="dialogTitle"></h3><p id="dialogText"></p><div id="dialogExtra"></div><div class="actions" id="dialogActions"></div></div></div>
 </section>
 <div class="panels">
@@ -104,7 +104,7 @@ h1{font-size:clamp(22px,4vw,32px);margin:0;letter-spacing:.04em}.version{font-si
 const $=id=>document.getElementById(id);
 const NAMES=['あなた','CPU 1','CPU 2','CPU 3'],WINDS=['東','南','西','北'],ROUNDS=8;
 const COLORS=['#e85d5d','#ed9b3a','#e5c84b','#65b96d','#43b6a5','#4d91d8','#786bd0','#b36bc5','#d66b9b','#8d9b55','#a8794e','#6d9ba8','#b0a0dc','#c47c65','#7caa70','#d1a94d'];
-const S={n:12,m:5,round:0,dealer:0,turn:0,players:[],wall:[],pot:0,phase:'idle',selected:null,drawn:null,roundOver:false,gameOver:false,timer:null,log:[],pendingDiscard:null};
+const S={n:12,m:5,round:0,dealer:0,turn:0,players:[],wall:[],pot:0,riichiStickOwners:[],phase:'idle',selected:null,drawn:null,roundOver:false,gameOver:false,timer:null,log:[],pendingDiscard:null};
 function deckFor(n){const s=new Set();for(let a=1;a<=n;a++)for(let b=1;b<=n;b++)s.add(a*b);return [...s].sort((a,b)=>a-b);}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function bandRows(v){const r=[];for(let k=1;k<=S.n;k++)if(v%k===0&&v/k>=1&&v/k<=S.n)r.push(k);return r;}
@@ -124,7 +124,7 @@ function dealerName(){return NAMES[S.dealer];}
 function render(){
   $('roundMetric').textContent=S.round?`${S.round} / ${ROUNDS}`:`— / ${ROUNDS}`;
   $('potMetric').textContent=S.pot+'点';$('wallMetric').textContent=S.wall.length+'枚';$('dealerMetric').textContent=S.round?dealerName():'—';
-  const stickCount=Math.floor(S.pot/8);$('riichiSticks').replaceChildren(...Array.from({length:stickCount},()=>{const stick=document.createElement('span');stick.className='riichi-stick';stick.innerHTML='<span>∞</span>';return stick;}));
+  for(let i=0;i<4;i++){$('rack'+i).replaceChildren(...S.riichiStickOwners.filter(owner=>owner===i).map(()=>{const stick=document.createElement('span');stick.className='riichi-stick';stick.innerHTML='<span>∞</span>';return stick;}));}
   $('roundLabel').textContent=S.round?`第 ${S.round} 局`:'NeNeJong 2';
   $('ruleHand').textContent=S.m+'枚';$('ruleDealHand').textContent=S.m+'枚';$('ruleWinHand').textContent=(S.m+1)+'枚';$('ruleSquareHand').textContent=(S.m+1)+'枚';
   $('centerInfo').textContent=S.gameOver?'全局終了':S.roundOver?'局終了':S.phase==='idle'?'Nを設定してゲームを開始してください。':`手番：${NAMES[S.turn]} ／ ${S.phase==='discard'?'打牌':S.phase==='claim'?'ロン判定':'進行中'}`;
@@ -153,7 +153,7 @@ function startGame(){
   if(!Number.isInteger(n)||n<4||n>16){alert('Nは4〜16で指定してください。');return;}
   if(!Number.isInteger(m)||m<2||m>10){alert('手牌枚数は2〜10で指定してください。');return;}
   S.n=n;S.m=m;const deck=deckFor(n);if(deck.length<m*4+1){alert(`N=${n}では牌の種類が${deck.length}種類しかないため、4人×${m}枚の配牌ができません。Nを大きくするか、手牌枚数を減らしてください。`);return;}
-  S.round=1;S.dealer=Math.floor(Math.random()*4);S.pot=0;S.log=[];S.gameOver=false;
+  S.round=1;S.dealer=Math.floor(Math.random()*4);S.pot=0;S.riichiStickOwners=[];S.log=[];S.gameOver=false;
   S.players=NAMES.map(name=>({name,score:300,hand:[],river:[],riichi:false,tenpai:false}));
   log(`ゲーム開始：N=${n}、手牌${S.m}枚、全8局。全員300点で開始。初期親は${NAMES[S.dealer]}。`);startRound();
 }
@@ -227,7 +227,7 @@ function discardAt(player,idx){
   continueAfterRiichi();render();
 }
 function showRiichiAnnouncement(i){const el=document.createElement('div');el.className='riichi-announcement';el.textContent=`${NAMES[i]} リーチ！`;$('table').append(el);el.addEventListener('animationend',()=>el.remove(),{once:true});}
-function declareRiichi(i){const p=S.players[i];if(p.riichi||p.score<8)return;p.riichi=true;p.score-=8;S.pot+=8;log(`${NAMES[i]}がリーチ。供託8点。`);render();showRiichiAnnouncement(i);}
+function declareRiichi(i){const p=S.players[i];if(p.riichi||p.score<8)return;p.riichi=true;p.score-=8;S.pot+=8;S.riichiStickOwners.push(i);log(`${NAMES[i]}がリーチ。供託8点。`);render();showRiichiAnnouncement(i);}
 function resolveRon(discarder,value){
   const candidates=[];
   for(let step=1;step<=3;step++){const i=(discarder+step)%4,p=S.players[i],info=winInfo(p.hand.concat(value));if(info)candidates.push({i,info});}
@@ -256,7 +256,7 @@ function settleWin(winner,discarder,kind,info){
     for(let i=0;i<4;i++)if(i!==winner){const mult=winner===S.dealer?0.5:(i===S.dealer?0.5:0.25),amount=subtotal*mult;S.players[i].score-=amount;p.score+=amount;payments.push({payer:i,mult,amount});}
   }
   const paymentTotal=payments.reduce((sum,x)=>sum+x.amount,0);
-  if(potAward){p.score+=potAward;S.pot=0;}
+  if(potAward){p.score+=potAward;S.pot=0;S.riichiStickOwners=[];}
   const pattern=info.rows.length?`${info.rows.join('・')}の段（${info.rows.length}段）`:'平方数和了',method=kind==='ron'?'ロン':'自摸';
   const msg=`${NAMES[winner]}が${method}！ ${pattern}。親：${NAMES[S.dealer]}（東家）。和了小計 ${info.points}点${riichiBonus?' + リーチ20点':''}`;
   log(msg+' '+payments.map(x=>`${NAMES[x.payer]}→${NAMES[winner]} ${x.amount}点`).join(' / ')+(potAward?` / 供託回収 ${potAward}点`:''));
@@ -295,7 +295,7 @@ function endRound(message){
   else if(ten.length===2){not.forEach(x=>S.players[x.i].score-=8);ten.forEach(x=>S.players[x.i].score+=8);}
   else if(ten.length===3){S.players[not[0].i].score-=24;ten.forEach(x=>S.players[x.i].score+=8);}
   log(`${message} テンパイ：${ten.length}人、ノーテン：${not.length}人。`);
-  if(S.round===ROUNDS&&S.pot){const leaders=topPlayers();let recipient=leaders[0];if(leaders.length>1)recipient=tieBreak(leaders,'最終局供託の配分');S.players[recipient].score+=S.pot;log(`最終局流局：総合1位 ${NAMES[recipient]} が供託${S.pot}点を獲得。`);S.pot=0;}
+  if(S.round===ROUNDS&&S.pot){const leaders=topPlayers();let recipient=leaders[0];if(leaders.length>1)recipient=tieBreak(leaders,'最終局供託の配分');S.players[recipient].score+=S.pot;log(`最終局流局：総合1位 ${NAMES[recipient]} が供託${S.pot}点を獲得。`);S.pot=0;S.riichiStickOwners=[];}
   render();
   showDialog('流局',`${message}\nテンパイ：${ten.map(x=>NAMES[x.i]).join('、')||'なし'}\nノーテン罰符を精算しました。`,[[S.round<ROUNDS?'次の局へ':'最終結果を見る',()=>{closeDialog();nextRound();}]]);
 }
