@@ -111,7 +111,7 @@ function bandRows(v){const r=[];for(let k=1;k<=S.n;k++)if(v%k===0&&v/k>=1&&v/k<=
 function isSquare(v){const q=Math.sqrt(v);return Number.isInteger(q);}
 function stages(hand){const out=[];for(let k=1;k<=S.n;k++)if(hand.every(v=>bandRows(v).includes(k)))out.push(k);return out;}
 function isSquareWin(hand){return hand.length===S.m+1&&hand.every(isSquare);}
-function winInfo(hand){const rows=stages(hand);const square=isSquareWin(hand);let basePoints=0,bandBonus=0;if(rows.length){basePoints=rows.length*60;let perRowBonus=0;for(const v of hand){const b=bandRows(v).length;if(b===1)perRowBonus+=20;else if(b===2)perRowBonus+=8;}bandBonus=rows.length*perRowBonus;}else if(square){basePoints=60;}const points=basePoints+bandBonus;return rows.length||square?{rows,square,basePoints,bandBonus,points}:null;}
+function winInfo(hand){const rows=stages(hand);const square=isSquareWin(hand);let basePoints=0,bandBonus=0;if(rows.length){basePoints=rows.length*60;let perRowBonus=0;for(const v of hand){const b=bandRows(v).length;if(b===1)perRowBonus+=20;else if(b===2)perRowBonus+=8;}bandBonus=rows.length*perRowBonus;}else if(square){basePoints=60;for(const v of hand){const b=bandRows(v).length;if(b===1)bandBonus+=20;else if(b===2)bandBonus+=8;}}const points=basePoints+bandBonus;return rows.length||square?{rows,square,basePoints,bandBonus,points}:null;}
 function isTenpai(hand){return stages(hand).length>0||(hand.length===S.m&&hand.every(isSquare));}
 function readyWaitCount(hand){const held=new Set(hand);return S.wall.filter(v=>!held.has(v)&&winInfo(hand.concat(v))).length;}
 function log(msg){S.log.unshift(msg);S.log=S.log.slice(0,45);$('log').innerHTML=S.log.map(x=>'<div>• '+esc(x)+'</div>').join('');}
@@ -277,7 +277,7 @@ function settleWin(winner,discarder,kind,info){
   const breakdown=`<div class="winning-hand-wrap"><div class="winning-hand-title">和了手牌（${kind==='ron'?'ロン牌を含む':'自摸牌を含む'}）</div><div class="winning-hand">${handTiles}</div></div>
   <div class="score-section">点数計算</div><table class="score-breakdown"><thead><tr><th>項目</th><th>計算内容</th><th class="num">点数</th></tr></thead><tbody>
   <tr><td>基本点</td><td>${info.rows.length?info.rows.length+'段 × 60点':'平方数特殊和了'}</td><td class="num">${info.basePoints}点</td></tr>
-  <tr><td>帯点</td><td>${info.rows.length?info.rows.length+'段分の帯ボーナス':'対象外'}</td><td class="num">+${info.bandBonus}点</td></tr>
+  <tr><td>帯点</td><td>${info.rows.length?info.rows.length+'段分の帯ボーナス':info.square?'平方数手牌の帯ボーナス':'対象外'}</td><td class="num">+${info.bandBonus}点</td></tr>
   <tr><td>和了小計</td><td>基本点 + 帯点</td><td class="num">${info.points}点</td></tr>
   <tr><td>リーチ</td><td>${p.riichi?'リーチ成立・加算':'なし'}</td><td class="num">+${riichiBonus}点</td></tr>
   <tr class="total"><td>倍率適用前</td><td>和了小計 + リーチ</td><td class="num">${subtotal}点</td></tr></tbody></table>
