@@ -1,6 +1,6 @@
 # NeNeJong 2
 
-**Version: v0.6.3 (prototype)**
+**Version: v0.6.4 (prototype)**
 
 NeNeJong 2 is a four-player, mahjong-inspired game based on the distinct products in an N×N multiplication table.
 
@@ -14,7 +14,7 @@ Open `index.html` in a modern browser. No build step, server, or dependencies ar
 - **Hand size M**: configurable from 2 to 10 tiles per player.
 - The game checks that the selected N/M combination leaves enough distinct tile types for all four initial hands and at least one wall tile.
 
-## v0.6.3 rules and CPU strategy
+## v0.6.4 rules and CPU strategy
 
 - 4 players: human + 3 CPU opponents. Every player starts with 300 points.
 - 8 fixed rounds; dealer rotates after every round, including a draw.
@@ -25,6 +25,7 @@ Open `index.html` in a modern browser. No build step, server, or dependencies ar
 - An (M+1)-tile all-square hand is a special 60-point win if no multiplication-row win is also present. Square wins also receive the same per-tile band bonus: +20 for each 1-band tile and +8 for each 2-band tile.
 - Ron and tsumo are supported. Multiple ron claims use head-bump: the nearest eligible player clockwise from the discarder wins.
 - Furiten is not enforced.
+- After a draw, the round's riichi sticks are gathered into the center display as `立直棒 × N`; the deposited points remain in the pot and carry over to the next round.
 - Riichi is available after discarding into tenpai: pay 8 points into the pot, then draw-discard only. A riichi win adds 20 points before payment multipliers. The winner collects the pot. The declaration briefly displays a 1-second “Riichi!” popup. Each 8-point deposit appears as a white horizontal stick marked ∞ beside the declarer's river: above the human player's river, below the opposite player's river, and rotated 90 degrees on the inner side of each left/right player's river.
 - Ron: child-on-child 1.0×; if the winner is dealer or the discarder is dealer, 1.5×. The win result shows the dealer and explains the multiplier for each payment.
 - Tsumo by dealer: each child pays 0.5×. Tsumo by child: dealer pays 0.5× and each other child pays 0.25×. The win result shows why each payer uses that multiplier.
