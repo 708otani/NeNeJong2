@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#123d32">
-<title>NeNeJong 2 v0.6.4</title>
+<title>NeNeJong 2 v0.6.5</title>
 <style>
 :root{--felt:#17634d;--felt2:#104b3b;--gold:#e7c56b;--cream:#f5edda;--ink:#24251f;--muted:#c7d9cf;--danger:#d76b5d;--panel:#0b2b23}
 *{box-sizing:border-box}
@@ -40,7 +40,7 @@ h1{font-size:clamp(22px,4vw,32px);margin:0;letter-spacing:.04em}.version{font-si
 .seat.left .river .tile{transform:rotate(90deg);margin:-4px 0}.seat.right .river .tile{transform:rotate(-90deg);margin:-4px 0}
 .seat.bottom .river{max-width:100%;min-height:28px}
 .center{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);width:min(420px,48%);min-height:105px;border:1px solid #ffffff35;border-radius:14px;background:#0a2c24b8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:10px;z-index:1}
-.center-round{font-size:20px;font-weight:900;color:#ffe39a}.center-riichi{display:flex;align-items:center;justify-content:center;gap:7px;color:#fff;font-size:13px;font-weight:850;line-height:1.2}.center-riichi-icon{display:inline-flex;align-items:center;justify-content:center;width:30px;height:9px;border-radius:6px;background:linear-gradient(180deg,#fff 0%,#e9e9e9 100%);border:1px solid #c9c9c9;box-shadow:0 1px 2px #0005;color:#222;font-size:11px;line-height:1} .center-info{font-size:12px;line-height:1.5;color:#e0e9e3}.wall-count{font-size:11px;color:#c4d8cc}
+.center-round{font-size:20px;font-weight:900;color:#ffe39a}.center-riichi{display:flex;align-items:center;justify-content:center;gap:7px;color:#fff;font-size:13px;font-weight:850;line-height:1.2}.center-riichi-icon{display:inline-flex;align-items:center;justify-content:center;width:32px;height:12px;border-radius:3px;background:linear-gradient(180deg,#fff 0%,#e9e9e9 100%);border:1px solid #c9c9c9;box-shadow:0 1px 2px #0005;color:#222;font-size:11px;font-weight:900;line-height:1} .center-info{font-size:12px;line-height:1.5;color:#e0e9e3}.wall-count{font-size:11px;color:#c4d8cc}
 .riichi-rack{display:flex;justify-content:center;align-items:center;gap:4px;flex-wrap:wrap;min-height:12px;max-width:100%;pointer-events:none}.riichi-stick{width:31px;height:10px;border-radius:7px;background:linear-gradient(180deg,#fff 0%,#e9e9e9 100%);border:1px solid #c9c9c9;box-shadow:0 1px 2px #0005;display:flex;align-items:center;justify-content:center;color:#222;font-size:12px;font-weight:900;line-height:1}.seat.top .riichi-rack{margin-top:2px}.seat.bottom .riichi-rack{margin-bottom:2px}.seat.left .riichi-rack,.seat.right .riichi-rack{flex-direction:column;flex-wrap:nowrap;min-width:12px;min-height:0;gap:4px}.seat.left .riichi-rack{grid-column:3;grid-row:4}.seat.right .riichi-rack{grid-column:1;grid-row:4}.seat.left .riichi-stick,.seat.right .riichi-stick{width:10px;height:31px;flex:0 0 31px;transform:none}.seat.left .riichi-stick span,.seat.right .riichi-stick span{transform:rotate(90deg)}.riichi-announcement{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);z-index:8;pointer-events:none;padding:10px 24px;border:2px solid #ffe08a;border-radius:14px;background:#102b22ed;color:#ffe08a;font-size:clamp(26px,6vw,42px);font-weight:950;letter-spacing:.12em;text-shadow:0 2px 5px #0009;box-shadow:0 8px 28px #0008;animation:riichiPop 1s ease-out both}@keyframes riichiPop{0%{opacity:0;transform:translate(-50%,-35%) scale(.72)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}28%{transform:translate(-50%,-50%) scale(1)}82%{opacity:1}100%{opacity:0;transform:translate(-50%,-62%) scale(.96)}}
 .seat.bottom .player-meta{font-size:12px}.seat.bottom .seat-hand{display:none}
 .hand{display:flex;justify-content:center;align-items:flex-end;gap:5px;flex-wrap:nowrap;min-height:75px;padding:12px 3px 8px;overflow-x:auto;overflow-y:hidden;max-width:100%;scrollbar-width:thin;overscroll-behavior-x:contain}
@@ -71,7 +71,7 @@ h1{font-size:clamp(22px,4vw,32px);margin:0;letter-spacing:.04em}.version{font-si
 <body>
 <div class="app">
 <header>
-  <div><h1>NeNeJong 2 <span class="version">v0.6.4</span></h1></div>
+  <div><h1>NeNeJong 2 <span class="version">v0.6.5</span></h1></div>
   <div class="toolbar">
     <label>N <input id="nInput" type="number" min="4" max="16" value="12"></label>
     <label>手牌枚数 <input id="mInput" type="number" min="2" max="10" value="5"></label>
@@ -96,7 +96,7 @@ h1{font-size:clamp(22px,4vw,32px);margin:0;letter-spacing:.04em}.version{font-si
   <div class="panel"><h2>順位・得点</h2><table class="score-table"><thead><tr><th>席</th><th>プレイヤー</th><th>状態</th><th>得点</th></tr></thead><tbody id="scoreRows"></tbody></table></div>
   <div class="panel"><h2>対局ログ</h2><div id="log">ゲーム開始を待っています。</div></div>
 </div>
-<div class="rules"><strong>v0.6.4 試作ルール：</strong>4人・全8局・手牌<span id="ruleHand">5枚</span>（配牌後）。各プレイヤーは配牌<span id="ruleDealHand">5枚</span>、ツモ後の<span id="ruleWinHand">6枚</span>で和了判定。牌はN×N乗法表のユニークな積。鳴きなし。複数段成立は段ごとに得点を合算。平方数<span id="ruleSquareHand">6枚</span>の特殊和了は基本点60点。リーチ後はツモ切り固定。フリテン不問。流局時は親交代。</div>
+<div class="rules"><strong>v0.6.5 試作ルール：</strong>4人・全8局・手牌<span id="ruleHand">5枚</span>（配牌後）。各プレイヤーは配牌<span id="ruleDealHand">5枚</span>、ツモ後の<span id="ruleWinHand">6枚</span>で和了判定。牌はN×N乗法表のユニークな積。鳴きなし。複数段成立は段ごとに得点を合算。平方数<span id="ruleSquareHand">6枚</span>の特殊和了は基本点60点。リーチ後はツモ切り固定。フリテン不問。流局時は親交代。</div>
 </div>
 <script>
 (()=> {
@@ -127,7 +127,7 @@ function render(){
   for(let i=0;i<4;i++){$('rack'+i).replaceChildren(...S.riichiStickOwners.filter(owner=>owner===i).map(()=>{const stick=document.createElement('span');stick.className='riichi-stick';stick.innerHTML='<span>∞</span>';return stick;}));}
   $('roundLabel').textContent=S.round?`第 ${S.round} 局`:'NeNeJong 2';
   const carriedSticks=Math.max(0,S.pot-S.riichiStickOwners.length*8),carriedCount=Math.floor(carriedSticks/8);
-  const centerRiichi=$('centerRiichi');centerRiichi.hidden=carriedCount===0;centerRiichi.innerHTML=carriedCount?`<span class="center-riichi-icon">∞</span><span>立直棒 × ${carriedCount}</span>`:'';
+  const centerRiichi=$('centerRiichi');centerRiichi.hidden=carriedCount===0;centerRiichi.innerHTML=carriedCount?`<span class="center-riichi-icon" role="img" aria-label="立直棒">∞</span><span>× ${carriedCount}</span>`:'';
   $('ruleHand').textContent=S.m+'枚';$('ruleDealHand').textContent=S.m+'枚';$('ruleWinHand').textContent=(S.m+1)+'枚';$('ruleSquareHand').textContent=(S.m+1)+'枚';
   $('centerInfo').textContent=S.gameOver?'全局終了':S.roundOver?'局終了':S.phase==='idle'?'Nを設定してゲームを開始してください。':`手番：${NAMES[S.turn]} ／ ${S.phase==='discard'?'打牌':S.phase==='claim'?'ロン判定':'進行中'}`;
   for(let i=0;i<4;i++){
