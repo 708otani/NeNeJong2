@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#123d32">
-<title>NeNeJong 2 v0.5.0</title>
+<title>NeNeJong 2 v0.6.0</title>
 <style>
 :root{--felt:#17634d;--felt2:#104b3b;--gold:#e7c56b;--cream:#f5edda;--ink:#24251f;--muted:#c7d9cf;--danger:#d76b5d;--panel:#0b2b23}
 *{box-sizing:border-box}
@@ -70,7 +70,7 @@ h1{font-size:clamp(22px,4vw,32px);margin:0;letter-spacing:.04em}.version{font-si
 <body>
 <div class="app">
 <header>
-  <div><h1>NeNeJong 2 <span class="version">v0.5.0</span></h1></div>
+  <div><h1>NeNeJong 2 <span class="version">v0.6.0</span></h1></div>
   <div class="toolbar">
     <label>N <input id="nInput" type="number" min="4" max="16" value="12"></label>
     <label>手牌枚数 <input id="mInput" type="number" min="2" max="10" value="5"></label>
@@ -95,7 +95,7 @@ h1{font-size:clamp(22px,4vw,32px);margin:0;letter-spacing:.04em}.version{font-si
   <div class="panel"><h2>順位・得点</h2><table class="score-table"><thead><tr><th>席</th><th>プレイヤー</th><th>状態</th><th>得点</th></tr></thead><tbody id="scoreRows"></tbody></table></div>
   <div class="panel"><h2>対局ログ</h2><div id="log">ゲーム開始を待っています。</div></div>
 </div>
-<div class="rules"><strong>v0.5.0 試作ルール：</strong>4人・全8局・手牌<span id="ruleHand">5枚</span>（配牌後）。各プレイヤーは配牌<span id="ruleDealHand">5枚</span>、ツモ後の<span id="ruleWinHand">6枚</span>で和了判定。牌はN×N乗法表のユニークな積。鳴きなし。複数段成立は段ごとに得点を合算。平方数<span id="ruleSquareHand">6枚</span>の特殊和了は基本点60点。リーチ後はツモ切り固定。フリテン不問。流局時は親交代。</div>
+<div class="rules"><strong>v0.6.0 試作ルール：</strong>4人・全8局・手牌<span id="ruleHand">5枚</span>（配牌後）。各プレイヤーは配牌<span id="ruleDealHand">5枚</span>、ツモ後の<span id="ruleWinHand">6枚</span>で和了判定。牌はN×N乗法表のユニークな積。鳴きなし。複数段成立は段ごとに得点を合算。平方数<span id="ruleSquareHand">6枚</span>の特殊和了は基本点60点。リーチ後はツモ切り固定。フリテン不問。流局時は親交代。</div>
 </div>
 <script>
 (()=> {
@@ -174,14 +174,34 @@ function drawTurn(){
   }else if(S.turn===0){say(p.riichi?'リーチ中：ツモ切りしてください。':'牌を選んで捨ててください。');}
   else schedule(600,cpuDiscard);
 }
+function cpuHandPotential(hand){
+  const potentials=[];
+  const horizon=Math.max(1,Math.ceil(S.wall.length/8));
+  for(let k=1;k<=S.n;k++){
+    const count=hand.reduce((n,v)=>n+(bandRows(v).includes(k)?1:0),0);
+    if(!count)continue;
+    const outs=S.wall.reduce((n,v)=>n+(bandRows(v).includes(k)?1:0),0);
+    const availability=0.25+0.75*(1-Math.exp(-outs/horizon));
+    potentials.push(Math.pow(2.15,count)*availability);
+  }
+  const squareCount=hand.reduce((n,v)=>n+(isSquare(v)?1:0),0);
+  if(squareCount){
+    const squareOuts=S.wall.reduce((n,v)=>n+(isSquare(v)?1:0),0);
+    const availability=0.25+0.75*(1-Math.exp(-squareOuts/horizon));
+    potentials.push(Math.pow(2.15,squareCount)*availability);
+  }
+  potentials.sort((a,b)=>b-a);
+  return (potentials[0]||0)+(potentials[1]||0)*0.3+(potentials[2]||0)*0.1;
+}
 function cpuChooseDiscard(p){
   if(p.riichi)return S.drawn;
   let best=-Infinity,bestIdx=0;
   for(let i=0;i<p.hand.length;i++){
     const rest=p.hand.filter((_,j)=>j!==i),rows=stages(rest);
     const ready=isTenpai(rest),waits=readyWaitCount(rest);
-    const bonus=rest.reduce((s,v)=>s+(bandRows(v).length===1?20:bandRows(v).length===2?8:0),0);
-    const score=(ready?10000:0)+rows.length*500+Math.min(waits,20)*10+bonus+Math.random()*3;
+    const bandBonus=rest.reduce((s,v)=>s+(bandRows(v).length===1?20:bandRows(v).length===2?8:0),0);
+    const potential=cpuHandPotential(rest);
+    const score=(ready?1000000:0)+rows.length*10000+Math.min(waits,20)*100+potential*10+bandBonus*0.15+Math.random()*0.01;
     if(score>best){best=score;bestIdx=i;}
   }
   return bestIdx;
@@ -292,8 +312,8 @@ function showDialog(title,body,buttons,extra=''){$('dialogTitle').textContent=ti
 function humanTsumo(){if(S.turn!==0||S.phase!=='discard')return;const info=winInfo(S.players[0].hand);if(info)settleWin(0,null,'tsumo',info);}
 function hint(){
   if(S.turn!==0||S.phase!=='discard')return;const p=S.players[0];if(p.riichi){say('リーチ中はツモ切りのみです。');return;}
-  let best=null;for(let i=0;i<p.hand.length;i++){const rest=p.hand.filter((_,j)=>j!==i),ready=isTenpai(rest),rows=stages(rest),waits=readyWaitCount(rest),score=(ready?10000:0)+rows.length*100+waits*5+rest.reduce((s,v)=>s+(bandRows(v).length===1?20:bandRows(v).length===2?8:0),0);if(!best||score>best.score)best={v:p.hand[i],score,ready,waits};}
-  say(`ヒント：${best.v}を捨てる候補。${best.ready?'テンパイになります（待ち候補 '+best.waits+' 種類）。':'テンパイにはなりません。'}`);
+  const idx=cpuChooseDiscard(p),v=p.hand[idx],rest=p.hand.filter((_,j)=>j!==idx),ready=isTenpai(rest),waits=readyWaitCount(rest);
+  say(`ヒント：${v}を捨てる候補。${ready?'テンパイになります（待ち候補 '+waits+' 種類）。':'共通の段への近さ・複数段の可能性・平方数のまとまりを評価した候補です。'}`);
 }
 const dragState={from:null,moved:false,longPress:false,active:false,timer:null,startX:0,startY:0,element:null,suppressClick:false};
 function reorderHand(from,to){
