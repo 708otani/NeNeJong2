@@ -1,6 +1,6 @@
 # NeNeJong 2
 
-**Version: v0.6.1 (prototype)**
+**Version: v0.6.2 (prototype)**
 
 NeNeJong 2 is a four-player, mahjong-inspired game based on the distinct products in an N×N multiplication table.
 
@@ -14,7 +14,7 @@ Open `index.html` in a modern browser. No build step, server, or dependencies ar
 - **Hand size M**: configurable from 2 to 10 tiles per player.
 - The game checks that the selected N/M combination leaves enough distinct tile types for all four initial hands and at least one wall tile.
 
-## v0.6.1 rules and CPU strategy
+## v0.6.2 rules and CPU strategy
 
 - 4 players: human + 3 CPU opponents. Every player starts with 300 points.
 - 8 fixed rounds; dealer rotates after every round, including a draw.
@@ -25,7 +25,7 @@ Open `index.html` in a modern browser. No build step, server, or dependencies ar
 - An (M+1)-tile all-square hand is a special 60-point win if no multiplication-row win is also present.
 - Ron and tsumo are supported. Multiple ron claims use head-bump: the nearest eligible player clockwise from the discarder wins.
 - Furiten is not enforced.
-- Riichi is available after discarding into tenpai: pay 8 points into the pot, then draw-discard only. A riichi win adds 20 points before payment multipliers. The winner collects the pot.
+- Riichi is available after discarding into tenpai: pay 8 points into the pot, then draw-discard only. A riichi win adds 20 points before payment multipliers. The winner collects the pot. The declaration briefly displays a 1-second “Riichi!” popup, and each 8-point deposit appears as a white horizontal stick marked ∞ near the center of the table.
 - Ron: child-on-child 1.0×; if the winner is dealer or the discarder is dealer, 1.5×. The win result shows the dealer and explains the multiplier for each payment.
 - Tsumo by dealer: each child pays 0.5×. Tsumo by child: dealer pays 0.5× and each other child pays 0.25×. The win result shows why each payer uses that multiplier.
 - Draw penalty pool is 24 points: 1 tenpai gets 24; 2 tenpai split 8 each; 3 tenpai get 8 each; 0 or 4 tenpai means no transfer.
