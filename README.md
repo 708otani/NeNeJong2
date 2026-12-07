@@ -25,7 +25,7 @@ Open `index.html` in a modern browser. No build step, server, or dependencies ar
 - An (M+1)-tile all-square hand is a special 60-point win if no multiplication-row win is also present.
 - Ron and tsumo are supported. Multiple ron claims use head-bump: the nearest eligible player clockwise from the discarder wins.
 - Furiten is not enforced.
-- Riichi is available after discarding into tenpai: pay 8 points into the pot, then draw-discard only. A riichi win adds 20 points before payment multipliers. The winner collects the pot. The declaration briefly displays a 1-second “Riichi!” popup, and each 8-point deposit appears as a white horizontal stick marked ∞ near the center of the table.
+- Riichi is available after discarding into tenpai: pay 8 points into the pot, then draw-discard only. A riichi win adds 20 points before payment multipliers. The winner collects the pot. The declaration briefly displays a 1-second “Riichi!” popup. Each 8-point deposit appears as a white horizontal stick marked ∞ beside the declarer's river: above the human player's river, below the opposite player's river, and rotated 90 degrees on the inner side of each left/right player's river.
 - Ron: child-on-child 1.0×; if the winner is dealer or the discarder is dealer, 1.5×. The win result shows the dealer and explains the multiplier for each payment.
 - Tsumo by dealer: each child pays 0.5×. Tsumo by child: dealer pays 0.5× and each other child pays 0.25×. The win result shows why each payer uses that multiplier.
 - Draw penalty pool is 24 points: 1 tenpai gets 24; 2 tenpai split 8 each; 3 tenpai get 8 each; 0 or 4 tenpai means no transfer.
