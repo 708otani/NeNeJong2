@@ -1,6 +1,6 @@
 # NeNeJong 2
 
-**Version: v0.5.0 (prototype)**
+**Version: v0.6.0 (prototype)**
 
 NeNeJong 2 is a four-player, mahjong-inspired game based on the distinct products in an N×N multiplication table.
 
@@ -14,7 +14,7 @@ Open `index.html` in a modern browser. No build step, server, or dependencies ar
 - **Hand size M**: configurable from 2 to 10 tiles per player.
 - The game checks that the selected N/M combination leaves enough distinct tile types for all four initial hands and at least one wall tile.
 
-## v0.5.0 rules implemented
+## v0.6.0 rules and CPU strategy
 
 - 4 players: human + 3 CPU opponents. Every player starts with 300 points.
 - 8 fixed rounds; dealer rotates after every round, including a draw.
@@ -36,6 +36,6 @@ Open `index.html` in a modern browser. No build step, server, or dependencies ar
 ## Notes / prototype limitations
 
 - This is an initial playable prototype, not a fully balanced release.
-- CPU strategy is heuristic and deliberately simple.
-- Tenpai is evaluated structurally: the M-tile hand must already share a row, or consist entirely of squares. The wait-count hint checks tiles still in the wall.
+- CPU discard strategy now scores progress toward each multiplication row, keeps multiple promising row options, considers the all-square special-win path, and factors in the number of matching tiles remaining in the wall. Completed tenpai is prioritized, with more live waits preferred. The human hint uses the same evaluator.
+- Tenpai is evaluated structurally: the M-tile hand must already share a row, or consist entirely of squares. Wait counts are based on winning tiles still in the wall. CPU potential scoring is heuristic, not a full probability-optimal search.
 - The square-only special win is treated as a 60-point alternative; if the same hand also completes one or more multiplication rows, row scoring takes precedence.
