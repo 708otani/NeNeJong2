@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#123d32">
-<title>NeNeJong 2 v0.6.1</title>
+<title>NeNeJong 2 v0.6.2</title>
 <style>
 :root{--felt:#17634d;--felt2:#104b3b;--gold:#e7c56b;--cream:#f5edda;--ink:#24251f;--muted:#c7d9cf;--danger:#d76b5d;--panel:#0b2b23}
 *{box-sizing:border-box}
@@ -40,7 +40,7 @@ h1{font-size:clamp(22px,4vw,32px);margin:0;letter-spacing:.04em}.version{font-si
 .seat.left .river .tile{transform:rotate(90deg);margin:-4px 0}.seat.right .river .tile{transform:rotate(-90deg);margin:-4px 0}
 .seat.bottom .river{max-width:100%;min-height:28px}
 .center{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);width:min(420px,48%);min-height:105px;border:1px solid #ffffff35;border-radius:14px;background:#0a2c24b8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:10px;z-index:1}
-.center-round{font-size:20px;font-weight:900;color:#ffe39a}.center-info{font-size:12px;line-height:1.5;color:#e0e9e3}.wall-count{font-size:11px;color:#c4d8cc}
+.center-round{font-size:20px;font-weight:900;color:#ffe39a}.center-info{font-size:12px;line-height:1.5;color:#e0e9e3}.wall-count{font-size:11px;color:#c4d8cc}\n.riichi-sticks{display:flex;justify-content:center;align-items:center;gap:4px;flex-wrap:wrap;max-width:100%;min-height:12px;margin-top:2px}.riichi-stick{width:31px;height:10px;border-radius:7px;background:linear-gradient(180deg,#fff 0%,#e9e9e9 100%);border:1px solid #c9c9c9;box-shadow:0 1px 2px #0005;display:flex;align-items:center;justify-content:center;color:#222;font-size:12px;font-weight:900;line-height:1}.riichi-announcement{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);z-index:8;pointer-events:none;padding:10px 24px;border:2px solid #ffe08a;border-radius:14px;background:#102b22ed;color:#ffe08a;font-size:clamp(26px,6vw,42px);font-weight:950;letter-spacing:.12em;text-shadow:0 2px 5px #0009;box-shadow:0 8px 28px #0008;animation:riichiPop 1s ease-out both}@keyframes riichiPop{0%{opacity:0;transform:translate(-50%,-35%) scale(.72)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}28%{transform:translate(-50%,-50%) scale(1)}82%{opacity:1}100%{opacity:0;transform:translate(-50%,-62%) scale(.96)}}
 .seat.bottom .player-meta{font-size:12px}.seat.bottom .seat-hand{display:none}
 .hand{display:flex;justify-content:center;align-items:flex-end;gap:5px;flex-wrap:nowrap;min-height:75px;padding:12px 3px 8px;overflow-x:auto;overflow-y:hidden;max-width:100%;scrollbar-width:thin;overscroll-behavior-x:contain}
 .hand .tile{width:43px;height:56px;font-size:19px;cursor:pointer;transition:transform .12s,margin .12s;flex:0 0 auto;-webkit-user-drag:none}.hand .tile:hover{transform:translateY(-5px)}
@@ -70,7 +70,7 @@ h1{font-size:clamp(22px,4vw,32px);margin:0;letter-spacing:.04em}.version{font-si
 <body>
 <div class="app">
 <header>
-  <div><h1>NeNeJong 2 <span class="version">v0.6.1</span></h1></div>
+  <div><h1>NeNeJong 2 <span class="version">v0.6.2</span></h1></div>
   <div class="toolbar">
     <label>N <input id="nInput" type="number" min="4" max="16" value="12"></label>
     <label>手牌枚数 <input id="mInput" type="number" min="2" max="10" value="5"></label>
@@ -87,7 +87,7 @@ h1{font-size:clamp(22px,4vw,32px);margin:0;letter-spacing:.04em}.version{font-si
   <div class="seat top" id="seat2"><div class="player-name" id="name2">西 · CPU 2</div><div class="player-meta" id="meta2"></div><div class="player-flags" id="flags2"></div><div class="seat-hand" id="backs2"></div><div class="river" id="river2"></div></div>
   <div class="seat right" id="seat1"><div class="player-name" id="name1">南 · CPU 1</div><div class="player-meta" id="meta1"></div><div class="player-flags" id="flags1"></div><div class="seat-hand" id="backs1"></div><div class="river" id="river1"></div></div>
   <div class="seat left" id="seat3"><div class="player-name" id="name3">北 · CPU 3</div><div class="player-meta" id="meta3"></div><div class="player-flags" id="flags3"></div><div class="seat-hand" id="backs3"></div><div class="river" id="river3"></div></div>
-  <div class="center"><div class="center-round" id="roundLabel">NeNeJong 2</div><div class="center-info" id="centerInfo">Nを設定して「新しいゲーム」を押してください。</div><div class="wall-count" id="wallLabel">全8局・親は毎局交代</div></div>
+  <div class="center"><div class="center-round" id="roundLabel">NeNeJong 2</div><div class="center-info" id="centerInfo">Nを設定して「新しいゲーム」を押してください。</div><div class="wall-count" id="wallLabel">全8局・親は毎局交代</div><div class="riichi-sticks" id="riichiSticks" aria-label="供託立直棒"></div></div>
   <div class="seat bottom" id="seat0"><div class="player-name" id="name0">東 · あなた</div><div class="player-meta" id="meta0"></div><div class="player-flags" id="flags0"></div><div class="river" id="river0"></div><div class="hand" id="myHand"></div><div class="actions"><button id="discardBtn" disabled>選択牌を捨てる</button><button id="tsumoBtn" disabled>自摸和了</button><button id="hintBtn" class="secondary" disabled>ヒント</button></div><div class="status" id="status">ゲーム開始を待っています。</div></div>
   <div class="overlay" id="overlay"><div class="dialog"><h3 id="dialogTitle"></h3><p id="dialogText"></p><div id="dialogExtra"></div><div class="actions" id="dialogActions"></div></div></div>
 </section>
@@ -95,7 +95,7 @@ h1{font-size:clamp(22px,4vw,32px);margin:0;letter-spacing:.04em}.version{font-si
   <div class="panel"><h2>順位・得点</h2><table class="score-table"><thead><tr><th>席</th><th>プレイヤー</th><th>状態</th><th>得点</th></tr></thead><tbody id="scoreRows"></tbody></table></div>
   <div class="panel"><h2>対局ログ</h2><div id="log">ゲーム開始を待っています。</div></div>
 </div>
-<div class="rules"><strong>v0.6.1 試作ルール：</strong>4人・全8局・手牌<span id="ruleHand">5枚</span>（配牌後）。各プレイヤーは配牌<span id="ruleDealHand">5枚</span>、ツモ後の<span id="ruleWinHand">6枚</span>で和了判定。牌はN×N乗法表のユニークな積。鳴きなし。複数段成立は段ごとに得点を合算。平方数<span id="ruleSquareHand">6枚</span>の特殊和了は基本点60点。リーチ後はツモ切り固定。フリテン不問。流局時は親交代。</div>
+<div class="rules"><strong>v0.6.2 試作ルール：</strong>4人・全8局・手牌<span id="ruleHand">5枚</span>（配牌後）。各プレイヤーは配牌<span id="ruleDealHand">5枚</span>、ツモ後の<span id="ruleWinHand">6枚</span>で和了判定。牌はN×N乗法表のユニークな積。鳴きなし。複数段成立は段ごとに得点を合算。平方数<span id="ruleSquareHand">6枚</span>の特殊和了は基本点60点。リーチ後はツモ切り固定。フリテン不問。流局時は親交代。</div>
 </div>
 <script>
 (()=> {
@@ -122,7 +122,7 @@ function say(t){$('status').textContent=t;}
 function dealerName(){return NAMES[S.dealer];}
 function render(){
   $('roundMetric').textContent=S.round?`${S.round} / ${ROUNDS}`:`— / ${ROUNDS}`;
-  $('potMetric').textContent=S.pot+'点';$('wallMetric').textContent=S.wall.length+'枚';$('dealerMetric').textContent=S.round?dealerName():'—';
+  $('potMetric').textContent=S.pot+'点';$('wallMetric').textContent=S.wall.length+'枚';$('dealerMetric').textContent=S.round?dealerName():'—';\n  const stickCount=Math.floor(S.pot/8);$('riichiSticks').replaceChildren(...Array.from({length:stickCount},()=>{const stick=document.createElement('span');stick.className='riichi-stick';stick.innerHTML='<span>∞</span>';return stick;}));
   $('roundLabel').textContent=S.round?`第 ${S.round} 局`:'NeNeJong 2';
   $('ruleHand').textContent=S.m+'枚';$('ruleDealHand').textContent=S.m+'枚';$('ruleWinHand').textContent=(S.m+1)+'枚';$('ruleSquareHand').textContent=(S.m+1)+'枚';
   $('centerInfo').textContent=S.gameOver?'全局終了':S.roundOver?'局終了':S.phase==='idle'?'Nを設定してゲームを開始してください。':`手番：${NAMES[S.turn]} ／ ${S.phase==='discard'?'打牌':S.phase==='claim'?'ロン判定':'進行中'}`;
@@ -224,7 +224,7 @@ function discardAt(player,idx){
   }
   continueAfterRiichi();render();
 }
-function declareRiichi(i){const p=S.players[i];if(p.riichi||p.score<8)return;p.riichi=true;p.score-=8;S.pot+=8;log(`${NAMES[i]}がリーチ。供託8点。`);render();}
+function showRiichiAnnouncement(i){const el=document.createElement('div');el.className='riichi-announcement';el.textContent=`${NAMES[i]} リーチ！`;$('table').append(el);el.addEventListener('animationend',()=>el.remove(),{once:true});}\nfunction declareRiichi(i){const p=S.players[i];if(p.riichi||p.score<8)return;p.riichi=true;p.score-=8;S.pot+=8;log(`${NAMES[i]}がリーチ。供託8点。`);render();showRiichiAnnouncement(i);}
 function resolveRon(discarder,value){
   const candidates=[];
   for(let step=1;step<=3;step++){const i=(discarder+step)%4,p=S.players[i],info=winInfo(p.hand.concat(value));if(info)candidates.push({i,info});}
