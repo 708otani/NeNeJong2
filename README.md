@@ -1,6 +1,6 @@
 # NeNeJong 2
 
-**Version: v0.6.2 (prototype)**
+**Version: v0.6.3 (prototype)**
 
 NeNeJong 2 is a four-player, mahjong-inspired game based on the distinct products in an N×N multiplication table.
 
@@ -14,7 +14,7 @@ Open `index.html` in a modern browser. No build step, server, or dependencies ar
 - **Hand size M**: configurable from 2 to 10 tiles per player.
 - The game checks that the selected N/M combination leaves enough distinct tile types for all four initial hands and at least one wall tile.
 
-## v0.6.2 rules and CPU strategy
+## v0.6.3 rules and CPU strategy
 
 - 4 players: human + 3 CPU opponents. Every player starts with 300 points.
 - 8 fixed rounds; dealer rotates after every round, including a draw.

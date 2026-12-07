@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#123d32">
-<title>NeNeJong 2 v0.6.2</title>
+<title>NeNeJong 2 v0.6.3</title>
 <style>
 :root{--felt:#17634d;--felt2:#104b3b;--gold:#e7c56b;--cream:#f5edda;--ink:#24251f;--muted:#c7d9cf;--danger:#d76b5d;--panel:#0b2b23}
 *{box-sizing:border-box}
@@ -71,7 +71,7 @@ h1{font-size:clamp(22px,4vw,32px);margin:0;letter-spacing:.04em}.version{font-si
 <body>
 <div class="app">
 <header>
-  <div><h1>NeNeJong 2 <span class="version">v0.6.2</span></h1></div>
+  <div><h1>NeNeJong 2 <span class="version">v0.6.3</span></h1></div>
   <div class="toolbar">
     <label>N <input id="nInput" type="number" min="4" max="16" value="12"></label>
     <label>手牌枚数 <input id="mInput" type="number" min="2" max="10" value="5"></label>
@@ -96,7 +96,7 @@ h1{font-size:clamp(22px,4vw,32px);margin:0;letter-spacing:.04em}.version{font-si
   <div class="panel"><h2>順位・得点</h2><table class="score-table"><thead><tr><th>席</th><th>プレイヤー</th><th>状態</th><th>得点</th></tr></thead><tbody id="scoreRows"></tbody></table></div>
   <div class="panel"><h2>対局ログ</h2><div id="log">ゲーム開始を待っています。</div></div>
 </div>
-<div class="rules"><strong>v0.6.2 試作ルール：</strong>4人・全8局・手牌<span id="ruleHand">5枚</span>（配牌後）。各プレイヤーは配牌<span id="ruleDealHand">5枚</span>、ツモ後の<span id="ruleWinHand">6枚</span>で和了判定。牌はN×N乗法表のユニークな積。鳴きなし。複数段成立は段ごとに得点を合算。平方数<span id="ruleSquareHand">6枚</span>の特殊和了は基本点60点。リーチ後はツモ切り固定。フリテン不問。流局時は親交代。</div>
+<div class="rules"><strong>v0.6.3 試作ルール：</strong>4人・全8局・手牌<span id="ruleHand">5枚</span>（配牌後）。各プレイヤーは配牌<span id="ruleDealHand">5枚</span>、ツモ後の<span id="ruleWinHand">6枚</span>で和了判定。牌はN×N乗法表のユニークな積。鳴きなし。複数段成立は段ごとに得点を合算。平方数<span id="ruleSquareHand">6枚</span>の特殊和了は基本点60点。リーチ後はツモ切り固定。フリテン不問。流局時は親交代。</div>
 </div>
 <script>
 (()=> {
