@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#123d32">
-<title>NeNeJong 2 v0.6.6</title>
+<title>NeNeJong 2 v0.6.7</title>
 <style>
 :root{--felt:#17634d;--felt2:#104b3b;--gold:#e7c56b;--cream:#f5edda;--ink:#24251f;--muted:#c7d9cf;--danger:#d76b5d;--panel:#0b2b23}
 *{box-sizing:border-box}
@@ -72,7 +72,7 @@ h1{font-size:clamp(22px,4vw,32px);margin:0;letter-spacing:.04em}.version{font-si
 <body>
 <div class="app">
 <header>
-  <div><h1>NeNeJong 2 <span class="version">v0.6.6</span></h1></div>
+  <div><h1>NeNeJong 2 <span class="version">v0.6.7</span></h1></div>
   <div class="toolbar">
     <label>N <input id="nInput" type="number" min="4" max="16" value="12"></label>
     <label>手牌枚数 <input id="mInput" type="number" min="2" max="10" value="5"></label>
@@ -97,14 +97,14 @@ h1{font-size:clamp(22px,4vw,32px);margin:0;letter-spacing:.04em}.version{font-si
   <div class="panel"><h2>順位・得点</h2><table class="score-table"><thead><tr><th>席</th><th>プレイヤー</th><th>状態</th><th>得点</th></tr></thead><tbody id="scoreRows"></tbody></table></div>
   <div class="panel"><h2>対局ログ</h2><div id="log">ゲーム開始を待っています。</div></div>
 </div>
-<div class="rules"><strong>v0.6.6 試作ルール：</strong>4人・全8局・手牌<span id="ruleHand">5枚</span>（配牌後）。各プレイヤーは配牌<span id="ruleDealHand">5枚</span>、ツモ後の<span id="ruleWinHand">6枚</span>で和了判定。牌はN×N乗法表のユニークな積。鳴きなし。複数段成立は段ごとに得点を合算。平方数<span id="ruleSquareHand">6枚</span>の特殊和了は基本点60点。リーチ後はツモ切り固定。フリテン不問。流局時は親交代。</div>
+<div class="rules"><strong>v0.6.7 試作ルール：</strong>4人・全8局・手牌<span id="ruleHand">5枚</span>（配牌後）。各プレイヤーは配牌<span id="ruleDealHand">5枚</span>、ツモ後の<span id="ruleWinHand">6枚</span>で和了判定。牌はN×N乗法表のユニークな積。鳴きなし。複数段成立は段ごとに得点を合算。平方数<span id="ruleSquareHand">6枚</span>の特殊和了は基本点60点。リーチ後はツモ切り固定。フリテン不問。流局時は親交代。</div>
 </div>
 <script>
 (()=> {
 'use strict';
 const $=id=>document.getElementById(id);
 const NAMES=['あなた','CPU 1','CPU 2','CPU 3'],WINDS=['東','南','西','北'],ROUNDS=8;
-const COLORS=['#e85d5d','#ed9b3a','#e5c84b','#65b96d','#43b6a5','#4d91d8','#786bd0','#b36bc5','#d66b9b','#8d9b55','#a8794e','#6d9ba8','#b0a0dc','#c47c65','#7caa70','#d1a94d'];
+const COLORS=['#D95757','#DF873C','#D8B83E','#A8BF45','#65A85D','#42A99D','#508FD0','#7772C6','#B16BAF','#929292','#E98D8D','#F0AD78','#EBD36D','#C5D879','#91C68A','#78C9BE','#83B5E4','#A09ADD','#D09ACB','#C0C0C0','#A83D43','#AC612B','#A48A25','#788F2D','#477B43','#287C72','#376FA8','#514C9A','#884B83','#626262'];
 const S={n:12,m:5,round:0,dealer:0,turn:0,players:[],wall:[],pot:0,riichiStickOwners:[],phase:'idle',selected:null,drawn:null,roundOver:false,gameOver:false,timer:null,log:[],pendingDiscard:null};
 function deckFor(n){const s=new Set();for(let a=1;a<=n;a++)for(let b=1;b<=n;b++)s.add(a*b);return [...s].sort((a,b)=>a-b);}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
