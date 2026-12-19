@@ -1,6 +1,6 @@
 # NeNeJong 2
 
-**Version: v0.6.6 (prototype)**
+**Version: v0.6.7 (prototype)**
 
 NeNeJong 2 is a four-player, mahjong-inspired game based on the distinct products in an N×N multiplication table.
 
@@ -14,7 +14,7 @@ Open `index.html` in a modern browser. No build step, server, or dependencies ar
 - **Hand size M**: configurable from 2 to 10 tiles per player.
 - The game checks that the selected N/M combination leaves enough distinct tile types for all four initial hands and at least one wall tile.
 
-## v0.6.6 rules and CPU strategy
+## v0.6.7 rules and CPU strategy
 
 - 4 players: human + 3 CPU opponents. Every player starts with 300 points.
 - 8 fixed rounds; dealer rotates after every round, including a draw.
@@ -42,8 +42,7 @@ Open `index.html` in a modern browser. No build step, server, or dependencies ar
 - The square-only special win is treated as a 60-point alternative; if the same hand also completes one or more multiplication rows, row scoring takes precedence.
 
 
-## v0.6.6 changes
+## v0.6.7 changes
 
-- Hide the tenpai indicator for CPU opponents unless they have declared riichi; CPU tenpai state is still retained internally for draw settlement.
-- Rotate the discard tile that declares riichi by 90 degrees relative to that player's normal discard orientation.
-- Change tile faces and number-label backgrounds to solid white.
+- Replace the tile-band palette with 30 coordinated colors: 10 base hues, 10 lighter variants, and 10 deeper variants. Increase saturation for clearer distinction while retaining a harmonious, non-neon appearance.
+- Retain the v0.6.6 CPU tenpai display, riichi discard orientation, and solid-white tile-face improvements.
